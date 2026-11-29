@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-19997",
+  "listing_reference": "SEAI contractor ID 19997",
+  "trading_name": "Warmcore Homes Ltd",
+  "business": {
+    "services": [
+      "External Doors",
+      "External Windows",
+      "Roof Insulation"
+    ],
+    "service_areas": [
+      "Connacht",
+      "Dublin",
+      "Leinster (Excluding Dublin)",
+      "Munster"
+    ],
+    "base_location": "Laois",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://warmcorehomes.ie/about-us",
+        "checked_on": "2026-11-29"
+      }
+    ],
+    "website": "https://warmcorehomes.ie/"
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Warmcore Homes Limited",
+    "cro_number": "807919",
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Warmcore-Homes-Limited-807919",
+      "checked_on": "2026-11-29"
+    }
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-29",
+    "review_notes": "Company matched. The SoloCheck summary was inaccessible."
+  }
+}
