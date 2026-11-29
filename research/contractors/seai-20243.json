@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20243",
+  "listing_reference": "SEAI contractor ID 20243",
+  "trading_name": "Callaghan Aluminium Ltd",
+  "business": {
+    "services": [
+      "External Doors",
+      "External Windows"
+    ],
+    "service_areas": [
+      "Dublin",
+      "Leinster (Excluding Dublin)"
+    ],
+    "base_location": "Meath",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://www.callaghansaluminium.ie/contact",
+        "checked_on": "2026-11-29"
+      }
+    ],
+    "website": "https://www.callaghansaluminium.ie/",
+    "phone": "046-9023762",
+    "email": "info@calal.ie"
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Callaghan Aluminium Limited",
+    "cro_number": "114303",
+    "registered_status": "Normal",
+    "incorporated_on": "1986-05-23",
+    "registered_address": {
+      "text": "Meath",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 0,
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Callaghan-Aluminium-Limited-114303",
+      "checked_on": "2026-11-29"
+    },
+    "shareholders": 1
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-29",
+    "review_notes": "Company and official business contacts matched."
+  }
+}
