@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20073",
+  "listing_reference": "SEAI contractor ID 20073",
+  "trading_name": "McGaffin Mechanical Ltd",
+  "business": {
+    "services": [
+      "Air to Water Heat Pump",
+      "Air to air Heat Pump",
+      "Cavity",
+      "Dry-Lining Insulation",
+      "Exhaust Air to Water Heat Pump",
+      "Ground to Water Heat Pump (Horizontal)",
+      "Ground to Water Heat Pump (Vertical)",
+      "Roof Insulation",
+      "Water to Water Heat Pump"
+    ],
+    "service_areas": [
+      "Dublin",
+      "Leinster (Excluding Dublin)",
+      "Ulster"
+    ],
+    "base_location": "Armagh",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://www.mcgaffinmechanical.com/contact/",
+        "checked_on": "2026-11-29"
+      },
+      {
+        "url": "https://find-and-update.company-information.service.gov.uk/company/NI627311",
+        "checked_on": "2026-11-29"
+      }
+    ],
+    "website": "https://www.mcgaffinmechanical.com/",
+    "phone": "+44 28 9099 6747",
+    "email": "info@mcgaffinmechanical.com"
+  },
+  "company": {
+    "match_status": "unmatched"
+  },
+  "workflow": {
+    "status": "needs_a_match",
+    "checked_on": "2026-11-29",
+    "review_notes": "Northern Ireland company NI627311 matched in Companies House. No Irish CRO number or SoloCheck summary verified."
+  }
+}
