@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20036",
+  "listing_reference": "SEAI contractor ID 20036",
+  "trading_name": "Andrew Lynch Glass & Glazing Co. Ltd",
+  "business": {
+    "services": [
+      "External Doors",
+      "External Windows"
+    ],
+    "service_areas": [
+      "Dublin"
+    ],
+    "base_location": "Dublin 13",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      }
+    ]
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Andrew Lynch Glass & Glazing Company Limited",
+    "cro_number": "92091",
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Andrew-Lynch-Glass-And-Glazing-Company-Limited-92091",
+      "checked_on": "2026-11-29"
+    },
+    "registered_status": "Normal",
+    "incorporated_on": "1982-11-22",
+    "registered_address": {
+      "text": "Dublin",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 2,
+    "shareholders": 3,
+    "other_irish_companies_closed": 1,
+    "shared_eircode": {
+      "count": 1,
+      "qualifier": "at_least"
+    }
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-29",
+    "review_notes": "Company matched. Official business contacts remain unverified."
+  }
+}
