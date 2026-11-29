@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20207",
+  "listing_reference": "SEAI contractor ID 20207",
+  "trading_name": "Fallon And Oreilly Construction Ltd",
+  "business": {
+    "services": [
+      "Dry-Lining Insulation",
+      "Roof Insulation"
+    ],
+    "service_areas": [
+      "Connacht",
+      "Leinster (Excluding Dublin)"
+    ],
+    "base_location": "Roscommon",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      }
+    ]
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Fallon and O'Reilly Construction Limited",
+    "cro_number": "733690",
+    "registered_status": "Normal",
+    "incorporated_on": "2023-01-25",
+    "registered_address": {
+      "text": "Roscommon",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 0,
+    "shareholders": 2,
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Fallon-And-Oreilly-Construction-Limited-733690",
+      "checked_on": "2026-11-29"
+    }
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-29",
+    "review_notes": "Company matched by name and county. Official business contacts remain unverified."
+  }
+}
