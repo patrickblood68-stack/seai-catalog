@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20272",
+  "listing_reference": "SEAI contractor ID 20272",
+  "trading_name": "Buildlink Limited",
+  "business": {
+    "services": [
+      "Dry-Lining Insulation"
+    ],
+    "service_areas": [
+      "Dublin",
+      "Leinster (Excluding Dublin)"
+    ],
+    "base_location": "Meath",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://buildlink.ie/contact-us/",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "website": "https://buildlink.ie/",
+    "phone": "089-4635127",
+    "email": "info@buildlink.ie"
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Buildlink Limited",
+    "cro_number": "800699",
+    "registered_status": "Normal",
+    "incorporated_on": "2025-11-04",
+    "registered_address": {
+      "text": "Meath",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 0,
+    "shareholders": 1,
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Buildlink-Limited-800699",
+      "checked_on": "2026-11-30"
+    }
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-30",
+    "review_notes": "Company and official business contacts matched."
+  }
+}
