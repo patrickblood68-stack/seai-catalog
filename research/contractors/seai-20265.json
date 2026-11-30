@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20265",
+  "listing_reference": "SEAI contractor ID 20265",
+  "trading_name": "Celtic Retrofit Solutions",
+  "business": {
+    "services": [
+      "Dry-Lining Insulation",
+      "External Insulation",
+      "Roof Insulation"
+    ],
+    "service_areas": [
+      "Connacht",
+      "Dublin",
+      "Leinster (Excluding Dublin)",
+      "Munster",
+      "Ulster"
+    ],
+    "base_location": "Leitrim",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      }
+    ]
+  },
+  "company": {
+    "match_status": "candidate"
+  },
+  "workflow": {
+    "status": "needs_a_match",
+    "checked_on": "2026-11-30",
+    "review_notes": "A same-name company appears in Cavan. Its link to the Leitrim SEAI listing and official contacts remain unverified."
+  }
+}

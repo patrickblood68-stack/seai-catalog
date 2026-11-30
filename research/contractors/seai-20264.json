@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20264",
+  "listing_reference": "SEAI contractor ID 20264",
+  "trading_name": "Carbery Energy Solutions",
+  "business": {
+    "services": [
+      "Air to Water Heat Pump",
+      "Air to air Heat Pump",
+      "Exhaust Air to Water Heat Pump",
+      "Ground to Water Heat Pump (Horizontal)",
+      "Ground to Water Heat Pump (Vertical)",
+      "Water to Water Heat Pump"
+    ],
+    "service_areas": [
+      "Munster"
+    ],
+    "base_location": "Cork",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://www.carberyenergysolutions.ie/contact",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "website": "https://www.carberyenergysolutions.ie/",
+    "email": "plumbingcork@gmail.com",
+    "phone": "+353 87 905 2785"
+  },
+  "company": {
+    "match_status": "unmatched"
+  },
+  "workflow": {
+    "status": "needs_a_match",
+    "checked_on": "2026-11-30",
+    "review_notes": "Official business contacts verified. No incorporated entity match verified."
+  }
+}
