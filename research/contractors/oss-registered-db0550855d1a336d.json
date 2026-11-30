@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "contractor_id": "oss-registered-db0550855d1a336d",
+  "listing_reference": "SEAI registered One Stop Shop",
+  "trading_name": "SE Systems",
+  "business": {
+    "service_areas": [
+      "Cork",
+      "Dublin"
+    ],
+    "sources": [
+      {
+        "url": "https://www.seai.ie/find-grants-and-contractors/find-contractors/registered-one-stop-shops",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://sesystems.ie/terms-and-conditions/",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://www.solocheck.ie/Irish-Business/Se-Systems-455765",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "website": "https://sesystems.ie/",
+    "email": "info@sesystems.ie"
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Munster External Wall Insulation Limited",
+    "cro_number": "487938",
+    "registered_status": "Normal",
+    "incorporated_on": "2010-08-19",
+    "registered_address": {
+      "text": "Cork",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 17,
+    "shareholders": 2,
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Munster-External-Wall-Insulation-Limited-487938",
+      "checked_on": "2026-11-30"
+    },
+    "other_irish_companies_closed": 5
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-30",
+    "review_notes": "Company and official business contacts matched."
+  }
+}

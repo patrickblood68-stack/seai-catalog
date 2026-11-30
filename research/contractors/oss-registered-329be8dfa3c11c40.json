@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "contractor_id": "oss-registered-329be8dfa3c11c40",
+  "listing_reference": "SEAI registered One Stop Shop",
+  "trading_name": "Ohk Energy",
+  "business": {
+    "service_areas": [
+      "Carlow",
+      "Cavan",
+      "Clare",
+      "Cork",
+      "Dublin",
+      "Galway",
+      "Kildare",
+      "Kilkenny",
+      "Laois",
+      "Leitrim",
+      "Limerick",
+      "Longford",
+      "Louth",
+      "Mayo",
+      "Meath",
+      "Monaghan",
+      "Offaly",
+      "Roscommon",
+      "Sligo",
+      "Tipperary",
+      "Waterford",
+      "Westmeath",
+      "Wexford",
+      "Wicklow"
+    ],
+    "sources": [
+      {
+        "url": "https://www.seai.ie/find-grants-and-contractors/find-contractors/registered-one-stop-shops",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://www.ohkenergy.com/contact-us/",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://www.solocheck.ie/Irish-Business/Ohk-Energy-752728",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "website": "https://www.ohkenergy.com/",
+    "email": "info@ohkenergy.com"
+  },
+  "company": {
+    "match_status": "candidate"
+  },
+  "workflow": {
+    "status": "needs_a_match",
+    "checked_on": "2026-11-30",
+    "review_notes": "Official contacts verified. Multiple entities use the Ohk Energy trading name and the contracting entity remains unclear."
+  }
+}
