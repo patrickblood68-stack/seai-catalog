@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "contractor_id": "oss-registered-7071ac07d8c452e1",
+  "listing_reference": "SEAI registered One Stop Shop",
+  "trading_name": "Bayview Contracts Ltd",
+  "business": {
+    "service_areas": [
+      "Dublin",
+      "Kildare",
+      "Laois",
+      "Louth",
+      "Meath",
+      "Westmeath",
+      "Wicklow",
+      "Wexford",
+      "Monaghan"
+    ],
+    "sources": [
+      {
+        "url": "https://www.seai.ie/find-grants-and-contractors/find-contractors/registered-one-stop-shops",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://bayviewcontracts.ie/",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://find-and-update.company-information.service.gov.uk/company/NI041488",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "website": "https://bayviewcontracts.ie/",
+    "phone": "01 5267706",
+    "email": "onestopshop@bayviewcontracts.com"
+  },
+  "company": {
+    "match_status": "candidate"
+  },
+  "workflow": {
+    "status": "needs_a_match",
+    "checked_on": "2026-11-30",
+    "review_notes": "Official One Stop Shop contacts verified. The Irish company and the Northern Ireland company both use similar names. The contracting entity remains unclear."
+  }
+}

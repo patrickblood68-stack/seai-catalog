@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "contractor_id": "oss-registered-e1f01e513a9e5a89",
+  "listing_reference": "SEAI registered One Stop Shop",
+  "trading_name": "Electric Ireland Superhomes",
+  "business": {
+    "service_areas": [
+      "Carlow",
+      "Cavan",
+      "Clare",
+      "Cork",
+      "Donegal",
+      "Dublin",
+      "Galway",
+      "Kerry",
+      "Kildare",
+      "Kilkenny",
+      "Laois",
+      "Leitrim",
+      "Limerick",
+      "Longford",
+      "Louth",
+      "Mayo",
+      "Meath",
+      "Monaghan",
+      "Offaly",
+      "Roscommon",
+      "Sligo",
+      "Tipperary",
+      "Waterford",
+      "Westmeath",
+      "Wexford",
+      "Wicklow"
+    ],
+    "sources": [
+      {
+        "url": "https://www.seai.ie/find-grants-and-contractors/find-contractors/registered-one-stop-shops",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://electricirelandsuperhomes.ie/contact-us/",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://www.ccpc.ie/enforcement-and-regulation/mergers/find-a-merger-case/details/esb-superhomes",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "website": "https://electricirelandsuperhomes.ie/",
+    "phone": "0818 600700",
+    "email": "info@electricirelandsuperhomes.ie"
+  },
+  "company": {
+    "match_status": "candidate"
+  },
+  "workflow": {
+    "status": "needs_a_match",
+    "checked_on": "2026-11-30",
+    "review_notes": "Public contacts verified. Superhomes Ireland DAC is identified by the CCPC. The SoloCheck company summary was inaccessible."
+  }
+}

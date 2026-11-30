@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "contractor_id": "oss-registered-5af7d3037fd89a7b",
+  "listing_reference": "SEAI registered One Stop Shop",
+  "trading_name": "Ashgrove Renewables",
+  "business": {
+    "service_areas": [
+      "Carlow",
+      "Cavan",
+      "Clare",
+      "Cork",
+      "Donegal",
+      "Dublin",
+      "Galway",
+      "Kerry",
+      "Kildare",
+      "Kilkenny",
+      "Laois",
+      "Leitrim",
+      "Limerick",
+      "Longford",
+      "Louth",
+      "Mayo",
+      "Meath",
+      "Monaghan",
+      "Offaly",
+      "Roscommon",
+      "Sligo",
+      "Tipperary",
+      "Waterford",
+      "Westmeath",
+      "Wexford",
+      "Wicklow"
+    ],
+    "sources": [
+      {
+        "url": "https://www.seai.ie/find-grants-and-contractors/find-contractors/registered-one-stop-shops",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://ashgrove.ie/contact/",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://www.solocheck.ie/Irish-Business/Ashgrove-Renewables-348052",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "website": "https://ashgrove.ie/",
+    "phone": "0818 626626",
+    "email": "info@ashgrove.eu"
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Ashgrove Engineering Limited",
+    "cro_number": "409960",
+    "registered_status": "Normal",
+    "incorporated_on": "2005-10-26",
+    "registered_address": {
+      "text": "Cork",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 8,
+    "shareholders": 2,
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Ashgrove-Engineering-Limited-409960",
+      "checked_on": "2026-11-30"
+    },
+    "other_irish_companies_closed": 1,
+    "shared_eircode": {
+      "count": 1,
+      "qualifier": "at_least"
+    }
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-30",
+    "review_notes": "Trading name linked to Ashgrove Engineering Limited by SoloCheck."
+  }
+}

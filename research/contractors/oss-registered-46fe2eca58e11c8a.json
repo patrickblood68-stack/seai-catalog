@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "contractor_id": "oss-registered-46fe2eca58e11c8a",
+  "listing_reference": "SEAI registered One Stop Shop",
+  "trading_name": "Energlaze Home Energy Upgrades",
+  "business": {
+    "service_areas": [
+      "Carlow",
+      "Dublin",
+      "Kildare",
+      "Kilkenny",
+      "Laois",
+      "Louth",
+      "Meath",
+      "Offaly",
+      "Westmeath",
+      "Wexford",
+      "Wicklow",
+      "Cork",
+      "Limerick",
+      "Tipperary",
+      "Waterford"
+    ],
+    "sources": [
+      {
+        "url": "https://www.seai.ie/find-grants-and-contractors/find-contractors/registered-one-stop-shops",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://www.home-energy-upgrades.ie/contact-us/",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://www.energlaze.ie/contact/",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://www.solocheck.ie/Irish-Business/Energlaze-475704",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "website": "https://www.home-energy-upgrades.ie/",
+    "phone": "(01) 901 1635",
+    "email": "info@energlaze.ie"
+  },
+  "company": {
+    "match_status": "candidate"
+  },
+  "workflow": {
+    "status": "needs_a_match",
+    "checked_on": "2026-11-30",
+    "review_notes": "Official retrofit contacts verified. SoloCheck identifies the owner of the Energlaze business name. The contracting entity for this listing remains unclear."
+  }
+}
