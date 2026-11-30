@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20118",
+  "listing_reference": "SEAI contractor ID 20118",
+  "trading_name": "MDCC Ltd",
+  "business": {
+    "services": [
+      "Dry-Lining Insulation"
+    ],
+    "service_areas": [
+      "Ulster"
+    ],
+    "base_location": "Donegal",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      }
+    ]
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Mdcc Limited",
+    "cro_number": "751706",
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Mdcc-Limited-751706",
+      "checked_on": "2026-11-29"
+    },
+    "registered_status": "Normal",
+    "incorporated_on": "2023-11-06",
+    "registered_address": {
+      "text": "Donegal",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 0,
+    "shareholders": 2
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-29",
+    "review_notes": "Company matched. Official business contacts remain unverified."
+  }
+}

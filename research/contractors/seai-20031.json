@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20031",
+  "listing_reference": "SEAI contractor ID 20031",
+  "trading_name": "Kcj Management Ta Build57 Carpentry And Construction",
+  "business": {
+    "services": [
+      "Dry-Lining Insulation",
+      "Roof Insulation"
+    ],
+    "service_areas": [
+      "Dublin",
+      "Leinster (Excluding Dublin)"
+    ],
+    "base_location": "Kildare",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://build57.ie/",
+        "checked_on": "2026-11-29"
+      }
+    ],
+    "website": "https://build57.ie/",
+    "email": "karl@build57.ie"
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Kcj Management Limited",
+    "cro_number": "707441",
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Kcj-Management-Limited-707441",
+      "checked_on": "2026-11-29"
+    }
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-29",
+    "review_notes": "Legal entity matched. The SoloCheck summary was inaccessible."
+  }
+}

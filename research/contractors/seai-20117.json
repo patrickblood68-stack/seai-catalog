@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20117",
+  "listing_reference": "SEAI contractor ID 20117",
+  "trading_name": "GM Barrett Construction Ltd",
+  "business": {
+    "services": [
+      "Dry-Lining Insulation",
+      "Roof Insulation"
+    ],
+    "service_areas": [
+      "Connacht"
+    ],
+    "base_location": "Mayo",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      }
+    ]
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Gm Barrett Construction Limited",
+    "cro_number": "625345",
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Gm-Barrett-Construction-Limited-625345",
+      "checked_on": "2026-11-29"
+    },
+    "registered_status": "Normal",
+    "incorporated_on": "2018-04-24",
+    "registered_address": {
+      "text": "Mayo",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 1,
+    "shareholders": 2
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-29",
+    "review_notes": "Company matched. Official business contacts remain unverified."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20124",
+  "listing_reference": "SEAI contractor ID 20124",
+  "trading_name": "Glasnevin Windows And Doors Ltd",
+  "business": {
+    "services": [
+      "External Doors",
+      "External Windows"
+    ],
+    "service_areas": [
+      "Dublin",
+      "Leinster (Excluding Dublin)"
+    ],
+    "base_location": "Dublin 11",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      }
+    ]
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Glasnevin Windows & Doors Limited",
+    "cro_number": "384970",
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Glasnevin-Windows-And-Doors-Limited-384970",
+      "checked_on": "2026-11-29"
+    },
+    "registered_status": "Normal",
+    "incorporated_on": "2004-04-22",
+    "registered_address": {
+      "text": "Dublin",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 1,
+    "shareholders": 1,
+    "other_irish_companies_closed": 1
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-29",
+    "review_notes": "Company matched. Official business contacts remain unverified."
+  }
+}

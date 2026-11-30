@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-19994",
+  "listing_reference": "SEAI contractor ID 19994",
+  "trading_name": "Summerville Contractors Ltd",
+  "business": {
+    "services": [
+      "External Doors",
+      "External Windows"
+    ],
+    "service_areas": [
+      "Leinster (Excluding Dublin)"
+    ],
+    "base_location": "Meath",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://www.summervillecontractors.ie/contact.html",
+        "checked_on": "2026-11-29"
+      }
+    ],
+    "website": "https://www.summervillecontractors.ie/",
+    "phone": "0862832495",
+    "email": "info@summervillecontractors.ie"
+  },
+  "company": {
+    "match_status": "unmatched"
+  },
+  "workflow": {
+    "status": "needs_a_match",
+    "checked_on": "2026-11-29",
+    "review_notes": "Matched the public business website. The legal entity remains unverified."
+  }
+}

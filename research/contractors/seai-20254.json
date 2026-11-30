@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20254",
+  "listing_reference": "SEAI contractor ID 20254",
+  "trading_name": "Fennessy Mechanical Services Ltd",
+  "business": {
+    "services": [
+      "Solar Heating"
+    ],
+    "service_areas": [
+      "Leinster (Excluding Dublin)",
+      "Munster"
+    ],
+    "base_location": "Tipperary",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://companycheck.ie/company/810254",
+        "checked_on": "2026-11-29"
+      }
+    ]
+  },
+  "company": {
+    "match_status": "candidate"
+  },
+  "workflow": {
+    "status": "needs_a_match",
+    "checked_on": "2026-11-29",
+    "review_notes": "A same-name Tipperary company appears in registry-derived data. The SoloCheck summary was inaccessible and official contacts remain unverified."
+  }
+}

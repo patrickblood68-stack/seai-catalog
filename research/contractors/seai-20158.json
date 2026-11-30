@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20158",
+  "listing_reference": "SEAI contractor ID 20158",
+  "trading_name": "Abhaile Carpentry And Construction Ltd",
+  "business": {
+    "services": [
+      "Dry-Lining Insulation",
+      "Roof Insulation"
+    ],
+    "service_areas": [
+      "Ulster"
+    ],
+    "base_location": "Donegal",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      }
+    ]
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Abhaile Carpentry and Construction Limited",
+    "cro_number": "783508",
+    "registered_status": "Normal",
+    "incorporated_on": "2025-03-07",
+    "registered_address": {
+      "text": "Donegal",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 1,
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Abhaile-Carpentry-And-Construction-Limited-783508",
+      "checked_on": "2026-11-29"
+    }
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-29",
+    "review_notes": "Company matched by name and county. Official business contacts remain unverified."
+  }
+}

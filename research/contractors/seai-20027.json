@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20027",
+  "listing_reference": "SEAI contractor ID 20027",
+  "trading_name": "Advanced Attic Insulation Ltd",
+  "business": {
+    "services": [
+      "Roof Insulation"
+    ],
+    "service_areas": [
+      "Dublin",
+      "Leinster (Excluding Dublin)"
+    ],
+    "base_location": "Kildare",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      }
+    ]
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Advanced Attic Insulation Limited",
+    "cro_number": "811409",
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Advanced-Attic-Insulation-Limited-811409",
+      "checked_on": "2026-11-29"
+    },
+    "registered_status": "Normal",
+    "incorporated_on": "2026-03-23",
+    "registered_address": {
+      "text": "Kildare",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 3,
+    "other_irish_companies_closed": 2,
+    "shared_eircode": {
+      "count": 23,
+      "qualifier": "at_least"
+    }
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-29",
+    "review_notes": "Company matched. Official business contacts remain unverified."
+  }
+}

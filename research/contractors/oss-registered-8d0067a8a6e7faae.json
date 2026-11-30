@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "contractor_id": "oss-registered-8d0067a8a6e7faae",
+  "listing_reference": "SEAI registered One Stop Shop",
+  "trading_name": "Retrofit Energy Ireland",
+  "business": {
+    "service_areas": [
+      "Carlow",
+      "Cavan",
+      "Clare",
+      "Cork",
+      "Donegal",
+      "Dublin",
+      "Galway",
+      "Kerry",
+      "Kildare",
+      "Kilkenny",
+      "Laois",
+      "Leitrim",
+      "Limerick",
+      "Longford",
+      "Louth",
+      "Mayo",
+      "Meath",
+      "Monaghan",
+      "Offaly",
+      "Roscommon",
+      "Sligo",
+      "Tipperary",
+      "Waterford",
+      "Westmeath",
+      "Wexford",
+      "Wicklow"
+    ],
+    "sources": [
+      {
+        "url": "https://www.seai.ie/find-grants-and-contractors/find-contractors/registered-one-stop-shops",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://reil.ie/",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "website": "https://reil.ie/",
+    "email": "oss@reil.ie"
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Retrofit Energy Ireland Limited",
+    "cro_number": "508745",
+    "registered_status": "Normal",
+    "incorporated_on": "2012-01-24",
+    "registered_address": {
+      "text": "Meath",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 5,
+    "shareholders": 1,
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Retrofit-Energy-Ireland-Limited-508745",
+      "checked_on": "2026-11-30"
+    },
+    "shared_eircode": {
+      "count": 3,
+      "qualifier": "at_least"
+    }
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-30",
+    "review_notes": "Company and official business contacts matched."
+  }
+}

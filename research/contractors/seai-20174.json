@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20174",
+  "listing_reference": "SEAI contractor ID 20174",
+  "trading_name": "Revilo Properties Ltd.",
+  "business": {
+    "services": [
+      "Dry-Lining Insulation"
+    ],
+    "service_areas": [
+      "Leinster (Excluding Dublin)",
+      "Ulster"
+    ],
+    "base_location": "Monaghan",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      }
+    ]
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Revilo Properties Limited",
+    "cro_number": "692480",
+    "registered_status": "Normal",
+    "incorporated_on": "2021-04-12",
+    "registered_address": {
+      "text": "Monaghan",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 4,
+    "shareholders": 2,
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Revilo-Properties-Limited-692480",
+      "checked_on": "2026-11-29"
+    },
+    "other_irish_companies_closed": 1
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-29",
+    "review_notes": "Company matched by name and county. Official business contacts remain unverified."
+  }
+}

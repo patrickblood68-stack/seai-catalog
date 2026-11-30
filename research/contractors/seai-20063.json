@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20063",
+  "listing_reference": "SEAI contractor ID 20063",
+  "trading_name": "Glazing Spares And Repairs Ltd",
+  "business": {
+    "services": [
+      "External Doors",
+      "External Windows"
+    ],
+    "service_areas": [
+      "Connacht",
+      "Leinster (Excluding Dublin)",
+      "Munster"
+    ],
+    "base_location": "Tipperary",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://www.glazingsparesandrepairs.ie/contact-us/",
+        "checked_on": "2026-11-29"
+      }
+    ],
+    "website": "https://www.glazingsparesandrepairs.ie/",
+    "phone": "06756010",
+    "email": "info@glazingsparesandrepairs.ie"
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Glazing Spares and Repairs Limited",
+    "cro_number": "634208",
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Glazing-Spares-And-Repairs-Limited-634208",
+      "checked_on": "2026-11-29"
+    },
+    "registered_status": "Normal",
+    "incorporated_on": "2018-09-18",
+    "registered_address": {
+      "text": "Tipperary",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 0,
+    "shareholders": 1
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-29"
+  }
+}

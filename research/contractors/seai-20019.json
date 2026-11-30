@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20019",
+  "listing_reference": "SEAI contractor ID 20019",
+  "trading_name": "Thoman Builders Limited",
+  "business": {
+    "services": [
+      "Dry-Lining Insulation",
+      "Roof Insulation"
+    ],
+    "service_areas": [
+      "Leinster (Excluding Dublin)"
+    ],
+    "base_location": "Louth",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      }
+    ]
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Thoman Builders Limited",
+    "cro_number": "576744",
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Thoman-Builders-Limited-576744",
+      "checked_on": "2026-11-29"
+    },
+    "registered_status": "Normal",
+    "incorporated_on": "2016-02-08",
+    "registered_address": {
+      "text": "Louth",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 7,
+    "shareholders": 4,
+    "other_irish_companies_closed": 3
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-29",
+    "review_notes": "Company matched. Official business contacts remain unverified."
+  }
+}

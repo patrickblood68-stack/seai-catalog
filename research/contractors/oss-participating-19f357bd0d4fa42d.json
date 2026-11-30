@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "contractor_id": "oss-participating-19f357bd0d4fa42d",
+  "listing_reference": "SEAI participating One Stop Shop",
+  "trading_name": "Lough Projects",
+  "business": {
+    "service_areas": [
+      "Dublin",
+      "Kildare",
+      "Louth",
+      "Meath",
+      "Westmeath",
+      "Wicklow"
+    ],
+    "sources": [
+      {
+        "url": "https://www.seai.ie/grants/find-a-registered-professional/energy-partners",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://www.seai.ie/find-grants-and-contractors/find-contractors/registered-one-stop-shops",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://lough.ie/contact-us/",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "website": "https://lough.ie/",
+    "email": "info@lough.ie",
+    "phone": "01 5570199"
+  },
+  "company": {
+    "match_status": "unmatched"
+  },
+  "workflow": {
+    "status": "needs_a_match",
+    "checked_on": "2026-11-30",
+    "review_notes": "Official business contacts verified. The legal entity remains unverified."
+  }
+}

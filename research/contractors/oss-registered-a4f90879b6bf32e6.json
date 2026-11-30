@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "contractor_id": "oss-registered-a4f90879b6bf32e6",
+  "listing_reference": "SEAI registered One Stop Shop",
+  "trading_name": "Bord Gais Energy",
+  "business": {
+    "service_areas": [
+      "Carlow",
+      "Cavan",
+      "Clare",
+      "Cork",
+      "Donegal",
+      "Dublin",
+      "Galway",
+      "Kerry",
+      "Kildare",
+      "Kilkenny",
+      "Laois",
+      "Leitrim",
+      "Limerick",
+      "Longford",
+      "Louth",
+      "Mayo",
+      "Meath",
+      "Monaghan",
+      "Offaly",
+      "Roscommon",
+      "Sligo",
+      "Tipperary",
+      "Waterford",
+      "Westmeath",
+      "Wexford",
+      "Wicklow"
+    ],
+    "sources": [
+      {
+        "url": "https://www.seai.ie/find-grants-and-contractors/find-contractors/registered-one-stop-shops",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://www.bordgaisenergy.ie/one-stop-shop",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "website": "https://www.bordgaisenergy.ie/",
+    "phone": "01 611 0101"
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Bord Gais Energy Limited",
+    "cro_number": "463078",
+    "registered_status": "Normal",
+    "incorporated_on": "2008-10-09",
+    "registered_address": {
+      "text": "Dublin",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 11,
+    "shareholders": 1,
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Bord-Gais-Energy-Limited-463078",
+      "checked_on": "2026-11-30"
+    },
+    "other_irish_companies_closed": 4
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-30",
+    "review_notes": "Company and official business contacts matched."
+  }
+}

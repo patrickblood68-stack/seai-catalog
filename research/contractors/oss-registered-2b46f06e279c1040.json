@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "contractor_id": "oss-registered-2b46f06e279c1040",
+  "listing_reference": "SEAI registered One Stop Shop",
+  "trading_name": "Energywise Ireland",
+  "business": {
+    "service_areas": [
+      "Clare",
+      "Cork",
+      "Kerry",
+      "Limerick",
+      "Tipperary",
+      "Waterford"
+    ],
+    "sources": [
+      {
+        "url": "https://www.seai.ie/find-grants-and-contractors/find-contractors/registered-one-stop-shops",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://energywiseireland.ie/",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://www.solocheck.ie/Irish-Business/Energywise-Ireland-376178",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "website": "https://energywiseireland.ie/",
+    "email": "info@energywiseireland.ie"
+  },
+  "company": {
+    "match_status": "candidate"
+  },
+  "workflow": {
+    "status": "needs_a_match",
+    "checked_on": "2026-11-30",
+    "review_notes": "The trading name and business contacts are verified. The contracting entity remains unclear."
+  }
+}

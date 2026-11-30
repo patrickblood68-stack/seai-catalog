@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20161",
+  "listing_reference": "SEAI contractor ID 20161",
+  "trading_name": "Odl Builders Ltd",
+  "business": {
+    "services": [
+      "External Doors",
+      "External Windows"
+    ],
+    "service_areas": [
+      "Dublin"
+    ],
+    "base_location": "Co Dublin",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://www.roof-window.ie/contact/",
+        "checked_on": "2026-11-29"
+      }
+    ],
+    "website": "https://www.roof-window.ie/",
+    "email": "odl.builders@gmail.com"
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Odl Builders Limited",
+    "cro_number": "728054",
+    "registered_status": "Normal",
+    "incorporated_on": "2022-10-21",
+    "registered_address": {
+      "text": "Dublin",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 0,
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Odl-Builders-Limited-728054",
+      "checked_on": "2026-11-29"
+    },
+    "shareholders": 1
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-29",
+    "review_notes": "Company and public business contacts matched."
+  }
+}

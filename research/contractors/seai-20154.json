@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "contractor_id": "seai-20154",
+  "listing_reference": "SEAI contractor ID 20154",
+  "trading_name": "Midland Doors & Windows Ltd",
+  "business": {
+    "services": [
+      "External Doors",
+      "External Windows"
+    ],
+    "service_areas": [
+      "Leinster (Excluding Dublin)"
+    ],
+    "base_location": "Laois",
+    "sources": [
+      {
+        "url": "https://hes.seai.ie/GrantProcess/ContractorSearch.aspx",
+        "checked_on": "2026-11-16"
+      }
+    ]
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Midland Doors & Windows Limited",
+    "cro_number": "606926",
+    "registered_status": "Normal",
+    "incorporated_on": "2017-06-30",
+    "registered_address": {
+      "text": "Laois",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 1,
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Midland-Doors-And-Windows-Limited-606926",
+      "checked_on": "2026-11-29"
+    },
+    "shareholders": 1,
+    "other_irish_companies_closed": 1
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-29",
+    "review_notes": "Company matched by name and county. Official business contacts remain unverified."
+  }
+}
