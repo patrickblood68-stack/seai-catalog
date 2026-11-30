@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "contractor_id": "oss-participating-0e5894e55f95ba4f",
+  "listing_reference": "SEAI participating One Stop Shop",
+  "trading_name": "Cooper Insulation",
+  "business": {
+    "service_areas": [
+      "Cavan",
+      "Dublin",
+      "Kildare",
+      "Longford",
+      "Louth",
+      "Meath",
+      "Monaghan",
+      "Offaly",
+      "Westmeath"
+    ],
+    "sources": [
+      {
+        "url": "https://www.seai.ie/grants/find-a-registered-professional/energy-partners",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://www.seai.ie/find-grants-and-contractors/find-contractors/registered-one-stop-shops",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://cooperinsulation.ie/contact-us/",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "website": "https://cooperinsulation.ie/",
+    "email": "info@cooperinsulation.ie",
+    "phone": "046 9246730"
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Cooper Insulation Limited",
+    "cro_number": "432643",
+    "registered_status": "Normal",
+    "incorporated_on": "2007-01-08",
+    "registered_address": {
+      "text": "Meath",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 1,
+    "shareholders": 3,
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Cooper-Insulation-Limited-432643",
+      "checked_on": "2026-11-30"
+    }
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-30",
+    "review_notes": "Company and official business contacts matched."
+  }
+}

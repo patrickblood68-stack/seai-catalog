@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "contractor_id": "oss-participating-44ae7f5b0acdae80",
+  "listing_reference": "SEAI participating One Stop Shop",
+  "trading_name": "Aspen Eco Power",
+  "business": {
+    "service_areas": [
+      "Carlow",
+      "Dublin",
+      "Kildare",
+      "Kilkenny",
+      "Laois",
+      "Longford",
+      "Louth",
+      "Meath",
+      "Offaly",
+      "Westmeath",
+      "Wexford",
+      "Wicklow"
+    ],
+    "sources": [
+      {
+        "url": "https://www.seai.ie/grants/find-a-registered-professional/energy-partners",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://www.seai.ie/find-grants-and-contractors/find-contractors/registered-one-stop-shops",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://www.aspenecopower.ie/",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "website": "https://www.aspenecopower.ie/",
+    "phone": "01 9697697"
+  },
+  "company": {
+    "match_status": "unmatched"
+  },
+  "workflow": {
+    "status": "needs_a_match",
+    "checked_on": "2026-11-30",
+    "review_notes": "SEAI and the business website identify the provider. No incorporated entity match verified."
+  }
+}
