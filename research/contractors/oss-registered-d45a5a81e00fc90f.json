@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "contractor_id": "oss-registered-d45a5a81e00fc90f",
+  "listing_reference": "SEAI registered One Stop Shop",
+  "trading_name": "Insulex",
+  "business": {
+    "service_areas": [
+      "Clare",
+      "Cork",
+      "Kerry",
+      "Limerick",
+      "Tipperary",
+      "Waterford"
+    ],
+    "sources": [
+      {
+        "url": "https://www.seai.ie/find-grants-and-contractors/find-contractors/registered-one-stop-shops",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://insulex.ie/contact/",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://www.solocheck.ie/Irish-Business/Insulex-380611",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "website": "https://insulex.ie/",
+    "email": "info@insulex.ie"
+  },
+  "company": {
+    "match_status": "confirmed",
+    "registered_name": "Kilgobbin Castle Holdings Limited",
+    "cro_number": "371122",
+    "registered_status": "Normal",
+    "incorporated_on": "2003-05-16",
+    "registered_address": {
+      "text": "Cork",
+      "completeness": "partial"
+    },
+    "other_irish_directorships": 7,
+    "shareholders": 2,
+    "summary_source": {
+      "url": "https://www.solocheck.ie/Irish-Company/Kilgobbin-Castle-Holdings-Limited-371122",
+      "checked_on": "2026-11-30"
+    },
+    "other_irish_companies_closed": 2
+  },
+  "workflow": {
+    "status": "ready_for_review",
+    "checked_on": "2026-11-30",
+    "review_notes": "SoloCheck links the Insulex trading name to Kilgobbin Castle Holdings Limited."
+  }
+}

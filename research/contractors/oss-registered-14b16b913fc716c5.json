@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "contractor_id": "oss-registered-14b16b913fc716c5",
+  "listing_reference": "SEAI registered One Stop Shop",
+  "trading_name": "Energyfix",
+  "business": {
+    "service_areas": [
+      "Galway",
+      "Mayo",
+      "Carlow",
+      "Dublin",
+      "Kildare",
+      "Kilkenny",
+      "Laois",
+      "Longford",
+      "Louth",
+      "Meath",
+      "Offaly",
+      "Westmeath",
+      "Wexford",
+      "Wicklow",
+      "Clare",
+      "Limerick",
+      "Tipperary",
+      "Cavan",
+      "Monaghan"
+    ],
+    "sources": [
+      {
+        "url": "https://www.seai.ie/find-grants-and-contractors/find-contractors/registered-one-stop-shops",
+        "checked_on": "2026-11-16"
+      },
+      {
+        "url": "https://www.energyfix.ie/",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "url": "https://www.solocheck.ie/Irish-Business/Energyfix-736701",
+        "checked_on": "2026-11-30"
+      }
+    ],
+    "website": "https://www.energyfix.ie/",
+    "email": "info@energyfix.ie"
+  },
+  "company": {
+    "match_status": "candidate"
+  },
+  "workflow": {
+    "status": "needs_a_match",
+    "checked_on": "2026-11-30",
+    "review_notes": "SoloCheck links the trading name to Steelstorm Limited (732062). Its company summary was inaccessible."
+  }
+}
