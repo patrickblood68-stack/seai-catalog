@@ -27,7 +27,10 @@ def render_jim_profile(output, contractor, snapshot, origin):
 
     contact_lines = [
         "BEGIN:VCARD", "VERSION:3.0", "N:Mullin;Jim;;;",
-        f"FN:{name}", f"ORG:{name}", f"URL:{profile_url}",
+        f"FN:{name}", f"ORG:{name}",
+        "TEL;TYPE=WORK,VOICE:+353749370304",
+        "EMAIL;TYPE=INTERNET,WORK:mullinrenewables@gmail.com",
+        f"URL:{profile_url}",
         "PHOTO;ENCODING=b;TYPE=PNG:" + b64encode(icon).decode("ascii"),
         "END:VCARD",
     ]
@@ -37,7 +40,9 @@ def render_jim_profile(output, contractor, snapshot, origin):
             folded_lines.append(line[:75])
             line = " " + line[75:]
         folded_lines.append(line)
-    (directory / "jim-mullin.vcf").write_bytes(("\r\n".join(folded_lines) + "\r\n").encode("utf-8"))
+    vcard = ("\r\n".join(folded_lines) + "\r\n").encode("utf-8")
+    for filename in ("jim-mullin-contact.vcf", "jim-mullin.vcf"):
+        (directory / filename).write_bytes(vcard)
 
     (directory / "index.html").write_text(f"""<!doctype html>
 <html lang="en-IE">
@@ -84,13 +89,15 @@ li {{background: #e8f2ed; padding: .65rem .8rem; border-radius: .5rem;}}
 </div></header>
 <p>SEAI contractor no. {JIM_ID} · Service area: {areas}</p>
 <div class="actions">
-<a class="action" href="jim-mullin.vcf" download>Save to Contacts</a>
+<a class="action" href="jim-mullin-contact.vcf">Add Jim to Contacts</a>
 <details>
 <summary>Save to home screen</summary>
 <p><strong>iPhone:</strong> Open this page in Safari, tap Share, then Add to Home Screen.</p>
 <p><strong>Android:</strong> Open this page in Chrome, tap the menu, then Install and create shortcut → Create shortcut.</p>
 </details>
 </div>
+<p>Open the contact card and confirm the save on your phone. If it downloads first, open the file from your browser’s downloads.</p>
+<p><a href="tel:+353749370304">074 937 0304</a> · <a href="mailto:mullinrenewables@gmail.com">mullinrenewables@gmail.com</a></p>
 <h2>Registered measures</h2>
 <ul>{measures}</ul>
 <p><a href="{escape(snapshot["sourceUrl"])}">Check the live SEAI contractor register</a>. Snapshot checked <time>{escape(snapshot["checked"])}</time>.</p>
