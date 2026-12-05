@@ -6,7 +6,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from render_contractor_directory import render_directory
-from render_individual_contractors import ROUTE, render_individual_contractors
+from render_individual_contractors import JIM_ROUTE, ROUTE, render_individual_contractors
 
 OUTPUT = Path("dist")
 SITEMAP_NAMESPACE = "http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -138,7 +138,7 @@ def render():
     namespace = f"{{{SITEMAP_NAMESPACE}}}"
     origin = sitemap.getroot().findtext(f"{namespace}url/{namespace}loc").rstrip("/")
     render_directory(OUTPUT)
-    render_individual_contractors(OUTPUT)
+    render_individual_contractors(OUTPUT, origin)
     finder = OUTPUT / FINDER_ROUTE.strip("/")
     finder.mkdir(parents=True, exist_ok=True)
     guide_ids = {record["sourcePageId"] for record in evidence}
@@ -154,6 +154,8 @@ def render():
     ElementTree.SubElement(url, f"{namespace}loc").text = origin + route
     url = ElementTree.SubElement(sitemap.getroot(), f"{namespace}url")
     ElementTree.SubElement(url, f"{namespace}loc").text = origin + ROUTE
+    url = ElementTree.SubElement(sitemap.getroot(), f"{namespace}url")
+    ElementTree.SubElement(url, f"{namespace}loc").text = origin + JIM_ROUTE
     for record in evidence:
         source_id = record["sourcePageId"]
         title = record.get("title") or sources[source_id]["title"]
