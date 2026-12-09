@@ -6,7 +6,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from render_contractor_directory import render_directory
-from render_individual_contractors import JIM_ROUTE, ROUTE, render_individual_contractors
+from render_individual_contractors import JIM_ID, JIM_ROUTE, ROUTE, SNAPSHOT, render_individual_contractors
 
 OUTPUT = Path("dist")
 SITEMAP_NAMESPACE = "http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -129,6 +129,62 @@ def finder_html(sources, guide_ids):
     )
 
 
+DONEGAL_HEAT_PUMP_ROUTE = "/contractors/donegal/heat-pumps/"
+
+
+def render_donegal_heat_pumps(origin):
+    snapshot = load(SNAPSHOT)
+    contractors = sorted(
+        (
+            contractor for contractor in snapshot["contractors"]
+            if contractor["locatedIn"] == "Donegal"
+            and any("heat pump" in measure.casefold() for measure in contractor["measures"])
+        ),
+        key=lambda contractor: contractor["name"].casefold(),
+    )
+    rows = []
+    for contractor in contractors:
+        name = escape(contractor["name"])
+        if str(contractor["id"]) == JIM_ID:
+            name = f'<a href="{JIM_ROUTE}">{name}</a>'
+        measures = ", ".join(
+            escape(measure) for measure in contractor["measures"]
+            if "heat pump" in measure.casefold()
+        )
+        areas = escape(", ".join(contractor["serviceAreas"]))
+        rows.append(f"<li><strong>{name}</strong> · SEAI no. {escape(str(contractor['id']))}"
+                    f"<br>{measures}<br>Service areas: {areas}</li>")
+    directory = OUTPUT / DONEGAL_HEAT_PUMP_ROUTE.strip("/")
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "index.html").write_text(f"""<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEAI-registered heat pump contractors in Donegal | Eco Trend</title>
+<meta name="description" content="Find Donegal-based contractors listed by SEAI for heat pump work, with registration numbers, registered measures and service areas.">
+<link rel="canonical" href="{escape(origin + DONEGAL_HEAT_PUMP_ROUTE)}">
+<style>
+body {{margin: auto; max-width: 62rem; padding: 1.5rem; font: 1rem/1.6 system-ui, sans-serif; color: #172839;}}
+li {{margin: 1rem 0;}}
+a {{color: #17533b;}}
+footer {{border-top: 1px solid #d5dfe6; margin-top: 2rem; padding-top: 1rem;}}
+</style>
+</head>
+<body>
+<nav><a href="/">Home</a> · <a href="{ROUTE}">Individual contractor directory</a></nav>
+<main>
+<h1>SEAI-registered heat pump contractors in Donegal</h1>
+<p>{len(contractors)} contractors based in Donegal appear in this register snapshot for at least one heat pump measure. Check each contractor’s listed measures and confirm they serve your address before requesting a quote.</p>
+<p>Snapshot checked <time>{escape(snapshot["checked"])}</time>. <a href="{escape(snapshot["sourceUrl"])}">Check current registration in the official SEAI register</a>.</p>
+<ul>{"".join(rows)}</ul>
+</main>
+<footer>Independent directory operated by Eco Trend · <a href="https://core.cro.ie/e-commerce/company/1279721">CRO business name no. 580912</a></footer>
+</body>
+</html>
+""", encoding="utf-8")
+
+
 def render():
     catalog = load("catalog.json")
     evidence = load(catalog["evidence"]["records"])
@@ -139,6 +195,7 @@ def render():
     origin = sitemap.getroot().findtext(f"{namespace}url/{namespace}loc").rstrip("/")
     render_directory(OUTPUT)
     render_individual_contractors(OUTPUT, origin)
+    render_donegal_heat_pumps(origin)
     finder = OUTPUT / FINDER_ROUTE.strip("/")
     finder.mkdir(parents=True, exist_ok=True)
     guide_ids = {record["sourcePageId"] for record in evidence}
@@ -149,6 +206,7 @@ def render():
     links = [
         f'<li><a href="{FINDER_ROUTE}">Find a home energy grant</a></li>',
         f'<li><a href="{route}">Find a contractor or One Stop Shop</a></li>',
+        f'<li><a href="{DONEGAL_HEAT_PUMP_ROUTE}">Heat pump contractors in Donegal</a></li>',
     ]
     url = ElementTree.SubElement(sitemap.getroot(), f"{namespace}url")
     ElementTree.SubElement(url, f"{namespace}loc").text = origin + route
@@ -156,6 +214,8 @@ def render():
     ElementTree.SubElement(url, f"{namespace}loc").text = origin + ROUTE
     url = ElementTree.SubElement(sitemap.getroot(), f"{namespace}url")
     ElementTree.SubElement(url, f"{namespace}loc").text = origin + JIM_ROUTE
+    url = ElementTree.SubElement(sitemap.getroot(), f"{namespace}url")
+    ElementTree.SubElement(url, f"{namespace}loc").text = origin + DONEGAL_HEAT_PUMP_ROUTE
     for record in evidence:
         source_id = record["sourcePageId"]
         title = record.get("title") or sources[source_id]["title"]
