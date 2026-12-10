@@ -111,25 +111,28 @@ def render_individual_contractors(output, origin):
     checked = escape(snapshot["checked"])
     contractors = sorted(snapshot["contractors"], key=lambda row: (row["name"].casefold(), row["id"]))
     rows = []
-    service_areas = set()
     measures = set()
     for contractor in contractors:
         areas = contractor["serviceAreas"]
         upgrades = contractor["measures"]
-        service_areas.update(areas)
         measures.update(upgrades)
-        cells = [contractor["id"], contractor["name"], contractor["locatedIn"], ", ".join(areas), ", ".join(upgrades)]
-        cell_html = [f"<td>{escape(cell)}</td>" for cell in cells]
+        name = escape(contractor["name"])
         if contractor["id"] == JIM_ID:
             render_jim_profile(output, contractor, snapshot, origin)
-            cell_html[1] = f'<td><a href="{JIM_ROUTE}">{escape(contractor["name"])}</a></td>'
+            name = f'<a href="{JIM_ROUTE}">{name}</a>'
+        base = escape(contractor["locatedIn"] or "Unspecified")
         rows.append(
-            f'<tr data-areas="{escape("|".join(areas))}" data-measures="{escape("|".join(upgrades))}">'
-            + "".join(cell_html) + "</tr>"
+            f'<article data-id="{escape(contractor["id"])}" data-base="{base}" '
+            f'data-areas="{escape("|".join(areas))}" data-measures="{escape("|".join(upgrades))}">'
+            f'<p class="location">Based in {base}</p><h2>{name}</h2>'
+            f'<p class="upgrades">{escape(", ".join(upgrades))}</p>'
+            f'<p class="coverage">Service areas: {escape(", ".join(areas)) or "Unspecified"}</p>'
+            f'<small>SEAI ID {escape(contractor["id"])}</small></article>'
         )
-    table = "\n".join(rows)
-    area_filter = filter_select("Service area", service_areas, "areas")
-    measure_filter = filter_select("Registered measure", measures, "measures")
+    cards = "\n".join(rows)
+    counties = "Carlow Cavan Clare Cork Donegal Dublin Galway Kerry Kildare Kilkenny Laois Leitrim Limerick Longford Louth Mayo Meath Monaghan Offaly Roscommon Sligo Tipperary Waterford Westmeath Wexford Wicklow".split()
+    area_filter = filter_select("Your county", counties, "county")
+    measure_filter = filter_select("Home upgrade", measures, "measures")
     directory = output / ROUTE.strip("/")
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "index.html").write_text(f"""<!doctype html>
@@ -139,54 +142,83 @@ def render_individual_contractors(output, origin):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SEAI contractors for individual home energy grants</title>
 <style>
-body {{font: 1rem/1.5 system-ui, sans-serif; color: #17291f; background: #f1f5f1;}}
-main {{max-width: 76rem; margin: auto; padding: 1rem;}}
-a {{color: #17533b;}}
-form {{display: flex; flex-wrap: wrap; gap: 1rem;}}
-label {{display: grid; gap: .25rem;}}
-input, select {{font: inherit; max-width: 100%;}}
-.table {{overflow-x: auto;}}
-table {{width: 100%; border-collapse: collapse; background: white;}}
-th, td {{padding: .55rem; text-align: left; vertical-align: top; border-bottom: 1px solid #cbd8cd;}}
+* {{box-sizing:border-box}}
+body {{margin:0;background:#f5f7f2;color:#163327;font:1rem/1.5 system-ui,sans-serif}}
+main {{max-width:76rem;margin:auto;padding:clamp(1rem,4vw,3rem)}}
+a {{color:#17624b;text-underline-offset:.2em}}
+.hero {{margin:1rem 0 1.5rem;padding:clamp(1.5rem,5vw,4rem);background:#173e32;color:#fff;border-radius:1.75rem}}
+.hero h1 {{font-size:clamp(2rem,6vw,4rem);line-height:1.04;letter-spacing:-.05em;max-width:15ch;margin:0}}
+.hero p {{color:#d9ebe1;margin-bottom:0}}
+form {{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;padding:1.25rem;background:#fff;border-radius:1rem}}
+label {{display:grid;gap:.35rem;font-weight:650}}
+input,select,button {{font:inherit;padding:.65rem;border:1px solid #aebfb4;border-radius:.55rem;background:white;color:inherit;width:100%}}
+.grid {{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}}
+article {{padding:1.25rem;background:white;border:1px solid #dfe8df;border-radius:1rem;overflow-wrap:anywhere}}
+article h2 {{font-size:1.2rem;line-height:1.25;margin:.45rem 0}}
+article p {{margin:.5rem 0}}
+.location {{color:#17624b;font-weight:700;font-size:.85rem}}
+.coverage,small,footer {{color:#455d51;font-size:.87rem}}
+button {{display:block;width:auto;margin:1.25rem auto;cursor:pointer}}
+footer {{margin-top:2rem}}
+[hidden] {{display:none!important}}
 </style>
 </head>
 <body><main>
-<nav><a href="/contractors/">Contractors and One Stop Shops</a></nav>
-<h1>SEAI contractors for individual home energy grants</h1>
-<p>Each SEAI contractor ID appears once. Use the service area to find contractors who cover your home. The location column shows where each contractor is based.</p>
-<p>Register checked <time datetime="{checked}">{checked}</time>. Confirm registration for your upgrade in the <a href="{escape(snapshot["sourceUrl"])}">live SEAI contractor register</a>.</p>
+<nav><a href="/contractors/">All contractor options</a></nav>
+<header class="hero"><h1>Find a contractor for your home upgrade</h1>
+<p>Choose your county and the work you need. See local businesses first.</p></header>
 <form>
-<label>Name or SEAI ID <input type="search" disabled></label>
 {area_filter}
 {measure_filter}
+<label>Business name or SEAI ID <input type="search" disabled></label>
 </form>
 <p id="count" role="status">{len(rows):,} contractors</p>
-<div class="table"><table>
-<thead><tr><th scope="col">SEAI ID</th><th scope="col">Company</th><th scope="col">Located in</th><th scope="col">Service areas</th><th scope="col">Registered measures</th></tr></thead>
-<tbody>{table}</tbody>
-</table></div>
+<div class="grid">{cards}</div>
+<button id="more" type="button" hidden>Show more contractors</button>
+<footer>Independent directory. Register checked <time datetime="{checked}">{checked}</time>.
+Confirm your contractor’s registration in the <a href="{escape(snapshot["sourceUrl"])}">live SEAI register</a>.</footer>
 </main>
 <script>
 const form = document.querySelector("form");
-const searchInput = form.querySelector("input");
-const area = form.querySelector('[data-field="areas"]');
+const search = form.querySelector("input");
+const county = form.querySelector('[data-field="county"]');
 const measure = form.querySelector('[data-field="measures"]');
 const count = document.querySelector("#count");
-const rows = [...document.querySelectorAll("tbody tr")];
-for (const field of [searchInput, area, measure]) field.disabled = false;
-form.addEventListener("submit", event => event.preventDefault());
-form.addEventListener("input", () => {{
-  const query = searchInput.value.trim().toLocaleLowerCase("en-IE");
-  let matches = 0;
-  for (const row of rows) {{
-    const label = row.cells[0].textContent + " " + row.cells[1].textContent;
-    const visible = label.toLocaleLowerCase("en-IE").includes(query) &&
-      (!area.value || row.dataset.areas.split("|").includes(area.value)) &&
-      (!measure.value || row.dataset.measures.split("|").includes(measure.value));
-    row.hidden = !visible;
-    matches += Number(visible);
+const more = document.querySelector("#more");
+const grid = document.querySelector(".grid");
+const cards = [...grid.children];
+const regions = {{
+  Connacht: "Galway Leitrim Mayo Roscommon Sligo",
+  Dublin: "Dublin",
+  "Leinster (Excluding Dublin)": "Carlow Kildare Kilkenny Laois Longford Louth Meath Offaly Westmeath Wexford Wicklow",
+  Munster: "Clare Cork Kerry Limerick Tipperary Waterford",
+  Ulster: "Cavan Donegal Monaghan"
+}};
+const pageSize = 12;
+let limit = pageSize;
+function update() {{
+  const query = search.value.trim().toLocaleLowerCase("en-IE");
+  const region = Object.keys(regions).find(key => regions[key].split(" ").includes(county.value));
+  const local = card => Boolean(county.value) && card.dataset.base.toLowerCase().split(" ").includes(county.value.toLowerCase());
+  const matches = cards.filter(card =>
+    (card.dataset.id + " " + card.querySelector("h2").textContent).toLocaleLowerCase("en-IE").includes(query) &&
+    (!region || card.dataset.areas.split("|").includes(region)) &&
+    (!measure.value || card.dataset.measures.split("|").includes(measure.value)));
+  matches.sort((a,b) => Number(local(b)) - Number(local(a)));
+  cards.forEach(card => card.hidden = true);
+  for (const card of matches.slice(0, limit)) {{
+    grid.append(card);
+    card.hidden = false;
   }}
-  count.textContent = matches.toLocaleString("en-IE") + " contractors";
-}});
+  count.textContent = matches.length
+    ? "Showing " + Math.min(limit, matches.length) + " of " + matches.length.toLocaleString("en-IE") + " contractors"
+    : "No matching contractors. Try another upgrade or clear the search.";
+  more.hidden = limit >= matches.length;
+}}
+for (const field of [search, county, measure]) field.disabled = false;
+form.addEventListener("submit", event => event.preventDefault());
+form.addEventListener("input", () => {{limit = pageSize; update();}});
+more.addEventListener("click", () => {{limit += pageSize; update();}});
+update();
 </script></body></html>
 """, encoding="utf-8")
