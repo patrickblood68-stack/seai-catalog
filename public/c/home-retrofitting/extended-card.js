@@ -67,7 +67,13 @@ function icon(name) {
 function tile(label, iconName, href) {
   const item = element(href ? 'a' : 'span', '', 'extended-tile');
   item.append(icon(iconName), element('span', label));
-  if (href) item.href = href;
+  if (href) {
+    item.href = href;
+    if (/^(?:https?:\/\/|guides\/)/i.test(href)) {
+      item.target = '_blank';
+      item.rel = 'noopener';
+    }
+  }
   return item;
 }
 

@@ -53,6 +53,8 @@ function createTile(contractor) {
   contractorDetails(body, contractor);
   const link = element('a', 'View Business Card ↗', 'button');
   link.href = 'business-card.html?id=' + encodeURIComponent(contractor.id);
+  link.target = '_blank';
+  link.rel = 'noopener';
   body.append(link);
   tile.append(summary, body);
   return tile;

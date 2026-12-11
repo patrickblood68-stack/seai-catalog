@@ -76,6 +76,8 @@ function showOverview(contractor, contact) {
   image.height = 224;
   image.src = code.createDataURL(5, 20);
   const open = link('Open Extended Business Card', fullUrl, 'card-qr-link');
+  open.target = '_blank';
+  open.rel = 'noopener';
   open.prepend(image, element('span', 'Scan To Open The Card', 'card-scan-label'));
   qrPanel.append(open);
   qrPanel.hidden = false;
