@@ -57,4 +57,4 @@ PY
 python3 publish_county_resources.py
 
 # Generate crawlable contractor cards and structured data from the published register.
-node --experimental-default-type=module render_retrofit_schema.mjs
+node render_retrofit_schema.mjs

@@ -1,7 +1,11 @@
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { contractorMeasures, coverage } from './public/c/home-retrofitting/directory.js';
-import { contacts } from './public/c/home-retrofitting/contractor-contacts.js';
+// These standalone browser modules use ESM even on Node builds that default .js to CommonJS.
+const importBrowserModule = file => import(
+  'data:text/javascript;base64,' + readFileSync(new URL(file, import.meta.url)).toString('base64')
+);
+const { contractorMeasures, coverage } = await importBrowserModule('./public/c/home-retrofitting/directory.js');
+const { contacts } = await importBrowserModule('./public/c/home-retrofitting/contractor-contacts.js');
 
 const output = 'dist/c/home-retrofitting';
 const production = 'https://seai-catalog.pages.dev';
