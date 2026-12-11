@@ -20,12 +20,39 @@ export function element(tag, text, className) {
   return node;
 }
 
+const measureBadges = [
+  [/heat pump/i, 'Heat Pumps', '♨'],
+  [/solar pv|solar photovoltaic/i, 'Solar PV', '☀'],
+  [/solar heating|solar thermal/i, 'Solar Heating', '☀'],
+  [/heating controls upgrade only/i, 'Heating Controls', '☷'],
+  [/gas boiler/i, 'Gas Boilers', '♨'],
+  [/oil boiler/i, 'Oil Boilers', '♨'],
+  [/^cavity$/i, 'Cavity Wall Insulation', '▧'],
+  [/external insulation/i, 'External Wall Insulation', '▧'],
+  [/dry-lining insulation/i, 'Dry-Lining Insulation', '▧'],
+  [/roof insulation/i, 'Roof Insulation', '⌂'],
+  [/external windows/i, 'Windows', '⊞'],
+  [/external doors/i, 'Doors', '▯'],
+];
+
 export function contractorDetails(container, contractor) {
   const number = element('p', 'SEAI Number: ' + contractor.id);
   const title = element('h3', 'Measures Offered');
-  const list = element('ul', '');
+  const list = element('ul', '', 'measure-badges');
+  list.setAttribute('role', 'list');
+  const seen = new Set();
+
   for (const measure of contractor.measures) {
-    list.append(element('li', measure.replace(/\b[a-z]/g, letter => letter.toUpperCase())));
+    const [, label, symbol] = measureBadges.find(([pattern]) => pattern.test(measure))
+      || [null, measure.replace(/\b[a-z]/g, letter => letter.toUpperCase()), '•'];
+    if (seen.has(label)) continue;
+    seen.add(label);
+
+    const badge = element('li', '', 'measure-badge');
+    const icon = element('span', symbol, 'measure-icon');
+    icon.setAttribute('aria-hidden', 'true');
+    badge.append(icon, element('span', label));
+    list.append(badge);
   }
   container.append(number, title, list);
 }
