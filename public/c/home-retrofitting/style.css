@@ -169,3 +169,39 @@ footer .bar { flex-wrap: wrap; padding-block: .85rem }
   .card-content { grid-template-columns: minmax(0, 1fr) }
   #card-qr { border-top: 1px solid var(--line); padding-top: .8rem }
 }
+
+.full-profile h2 { font: 750 1.4rem/1.2 system-ui, sans-serif; letter-spacing: -.025em; margin: 1.6rem 0 .7rem }
+.profile-summary { margin-top: 1rem }
+.profile-facts { background: #eaf2f4; border-radius: .8rem; padding: 1rem }
+.profile-facts h2 { margin-top: 0 }
+.profile-facts h3 { margin: .35rem 0 .15rem }
+.profile-facts a { color: #164f3a; overflow-wrap: anywhere }
+.profile-share { flex-wrap: wrap; margin-top: .65rem; gap: .55rem }
+.share-button {
+  display: inline-block;
+  background: white;
+  color: #164f3a;
+  border: 1px solid #bdd0c5;
+  border-radius: .55rem;
+  padding: .6rem .8rem;
+  text-decoration: none;
+  font-weight: 700;
+}
+.share-button:hover { background: #e6f1e8 }
+.profile-gallery, .profile-guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: .7rem }
+.profile-photo { margin: 0; overflow: hidden; border-radius: .8rem; background: #e7f2e9; max-width: 360px }
+.profile-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block }
+.profile-photo figcaption { padding: .55rem .75rem; color: #164f3a; font-weight: 730 }
+.profile-guides a { border-radius: .55rem; background: #eaf3ec; padding: .75rem; color: #164f3a }
+.full-profile .profile-measures { padding: 0; margin-top: 1rem }
+.profile-checked { margin-top: .7rem; color: #4a6055; font-size: .9rem }
+.profile-summary { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.45fr); align-items: start; gap: clamp(1rem, 4vw, 2.5rem); margin-top: 0 }
+.profile-sidebar { display: grid; gap: .75rem }
+.profile-sidebar .profile-photo { max-width: none }
+.full-profile .card-initials { display: none }
+.profile-details { padding-top: .55rem; border-top: 1px solid #d3ddce }
+@media (max-width: 700px) {
+  .profile-summary { grid-template-columns: minmax(0, 1fr) }
+  .profile-sidebar { grid-row: 2 }
+  .profile-sidebar .profile-photo { max-width: 360px }
+}
