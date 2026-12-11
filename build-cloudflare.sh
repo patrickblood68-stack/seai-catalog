@@ -27,3 +27,16 @@ target.write_text(
     encoding="utf-8",
 )
 PY
+
+# Publish only the fields used by the retrofit directory.
+python3 - <<'PY'
+import json
+from pathlib import Path
+
+snapshot = json.loads(Path("registers/individual-contractors.json").read_text(encoding="utf-8"))
+fields = ("id", "name", "locatedIn", "serviceAreas", "measures")
+contractors = [{field: row[field] for field in fields} for row in snapshot["contractors"]]
+output = Path("dist/c/home-retrofitting/contractors.json")
+output.parent.mkdir(parents=True, exist_ok=True)
+output.write_text(json.dumps(contractors, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+PY
