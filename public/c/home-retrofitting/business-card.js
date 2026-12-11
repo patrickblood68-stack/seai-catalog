@@ -2,25 +2,18 @@ import { qrcode } from './qrcode.mjs';
 import { loadDirectory, contractorMeasures, element } from './directory.js';
 import { renderExtendedCard } from './extended-card.js';
 
-const query = new URLSearchParams(location.search);
-const id = query.get('id');
-const profile = query.get('view') === 'profile';
+import { contacts } from './contractor-contacts.js';
+
 const card = document.querySelector('#card');
+const query = new URLSearchParams(location.search);
+const staticId = card.dataset.contractorId;
+const id = staticId || query.get('id');
+const profile = Boolean(staticId) || query.get('view') === 'profile';
 const info = document.querySelector('#card-info');
 const qrPanel = document.querySelector('#card-qr');
 const status = document.querySelector('#card-status');
 const heading = document.querySelector('#name');
 
-const contacts = {
-  '14466': {
-    initials: 'JM',
-    location: 'Malin Head, Co. Donegal',
-    phone: '074 937 0304',
-    telephone: '+353749370304',
-    mobile: '+353868293598',
-    email: 'mullinrenewables@gmail.com',
-  },
-};
 
 function link(label, href, className) {
   const anchor = element('a', label, className);
@@ -29,9 +22,9 @@ function link(label, href, className) {
 }
 
 function cardUrl(view) {
-  const url = new URL(location.pathname, location.origin);
+  if (view) return new URL('contractors/' + encodeURIComponent(id) + '/', document.baseURI).href;
+  const url = new URL('business-card', document.baseURI);
   url.searchParams.set('id', id);
-  if (view) url.searchParams.set('view', view);
   return url.href;
 }
 
@@ -92,11 +85,11 @@ async function showCard() {
     const contractors = await loadDirectory();
     const contractor = contractors.find(entry => entry.id === id);
     if (!contractor) {
-      status.textContent = 'Business Card unavailable.';
+      if (status) status.textContent = 'Business Card unavailable.';
       return;
     }
     const contact = contacts[id];
-    document.title = contractor.name + ' | Home Retrofitting';
+    if (!staticId) document.title = contractor.name + ' | Home Retrofitting';
     if (profile) {
       renderExtendedCard(card, contractor, contact, cardUrl(), cardUrl('profile'));
     } else {
@@ -105,7 +98,7 @@ async function showCard() {
       status.remove();
     }
   } catch {
-    status.textContent = 'Business Card unavailable. Please try again.';
+    if (status) status.textContent = 'Business Card unavailable. Please try again.';
   }
 }
 
