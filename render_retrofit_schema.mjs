@@ -17,7 +17,7 @@ const origin = branch === 'main' ? production
 const home = new URL('/c/home-retrofitting/', origin).href;
 const directoryUrl = home + 'contractors/';
 const rows = JSON.parse(readFileSync(join(output, 'contractors.json'), 'utf8'));
-const urls = [home, directoryUrl];
+const urls = [home, home + 'about/', directoryUrl];
 const escape = text => String(text).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]);
