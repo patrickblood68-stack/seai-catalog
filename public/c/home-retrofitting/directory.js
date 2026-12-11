@@ -35,19 +35,23 @@ const measureBadges = [
   [/external doors/i, 'Doors', '▯'],
 ];
 
+export function contractorMeasures(contractor) {
+  const badges = new Map();
+
+  for (const measure of contractor.measures) {
+    const [, label, symbol] = measureBadges.find(([pattern]) => pattern.test(measure))
+      || [null, measure.replace(/\b[a-z]/g, letter => letter.toUpperCase()), '•'];
+    badges.set(label, symbol);
+  }
+  return badges;
+}
+
 export function contractorDetails(container, contractor) {
   const number = element('p', 'SEAI Number: ' + contractor.id);
   const title = element('h3', 'Measures Offered');
   const list = element('ul', '', 'measure-badges');
   list.setAttribute('role', 'list');
-  const seen = new Set();
-
-  for (const measure of contractor.measures) {
-    const [, label, symbol] = measureBadges.find(([pattern]) => pattern.test(measure))
-      || [null, measure.replace(/\b[a-z]/g, letter => letter.toUpperCase()), '•'];
-    if (seen.has(label)) continue;
-    seen.add(label);
-
+  for (const [label, symbol] of contractorMeasures(contractor)) {
     const badge = element('li', '', 'measure-badge');
     const icon = element('span', symbol, 'measure-icon');
     icon.setAttribute('aria-hidden', 'true');

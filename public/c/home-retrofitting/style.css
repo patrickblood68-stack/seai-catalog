@@ -115,3 +115,57 @@ footer .bar { flex-wrap: wrap; padding-block: .85rem }
   header .bar { flex-wrap: wrap; padding-block: .6rem }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+
+.business-page { background: #eaf2ed; color: #141f3c }
+.business-page .card-page { max-width: 70rem; margin-block: clamp(1rem, 4vw, 3rem) }
+.business-page .business-card {
+  overflow: hidden;
+  padding: 0;
+  background: #fff;
+  border: 0;
+  border-radius: 1.65rem;
+}
+.card-banner {
+  padding: clamp(1rem, 3vw, 2rem) clamp(1.25rem, 5vw, 2.6rem);
+  border-radius: 1.65rem;
+  background: #164f3a;
+  color: #fff;
+  font-size: clamp(1.05rem, 3vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+.card-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; padding: clamp(1.25rem, 5vw, 2.6rem) }
+.card-initials {
+  display: grid;
+  place-items: center;
+  width: clamp(3.75rem, 9vw, 6.25rem);
+  aspect-ratio: 1;
+  background: #164f3a;
+  color: #fff;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+}
+.business-card h1 {
+  font: 800 clamp(1.95rem, 5vw, 3.45rem)/1.07 system-ui, sans-serif;
+  letter-spacing: -.025em;
+  text-wrap: initial;
+  overflow-wrap: anywhere;
+}
+.business-card h1 span { display: block; font-size: .79em; margin-top: .13em }
+.card-summary, .card-location, .card-contact { font-size: clamp(1rem, 2.5vw, 1.45rem); overflow-wrap: anywhere }
+.card-location { margin: .25rem 0 .55rem }
+.card-contact a { text-decoration: none }
+.card-contact a:hover { text-decoration: underline }
+#card-qr { align-self: center; text-align: center }
+.card-qr-link { display: grid; justify-items: center; color: #164f3a; font-weight: 750 }
+.card-qr-link img { display: block; width: min(230px, 100%); height: auto; aspect-ratio: 1; image-rendering: pixelated }
+.card-scan-label { text-decoration: none; font-size: .88rem }
+.full-profile .card-content { grid-template-columns: minmax(0, 1fr) }
+.full-profile h3 { margin-top: 1rem }
+.card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1rem }
+@media (max-width: 650px) {
+  .card-content { grid-template-columns: minmax(0, 1fr) }
+  #card-qr { border-top: 1px solid var(--line); padding-top: .8rem }
+}

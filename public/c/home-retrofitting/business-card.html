@@ -7,9 +7,20 @@
 <link rel="stylesheet" href="style.css">
 <script type="module" src="business-card.js"></script>
 </head>
-<body>
+<body class="business-page">
 <main class="card-page">
-<a class="brand" href="./#finder">← Home Retrofitting</a>
-<article id="card"><h1 id="name">Business Card</h1><p id="card-status" role="status">Loading Business Card…</p><noscript>Enable JavaScript to view this card.</noscript></article>
+<a class="brand" href="./#finder">← Find Contractors</a>
+<article id="card" class="business-card">
+  <header class="card-banner">Contractor Directory</header>
+  <div class="card-content">
+    <div id="card-info">
+      <h1 id="name">Business Card</h1>
+      <p id="card-status" role="status">Loading Business Card…</p>
+      <noscript>Enable JavaScript to view this card.</noscript>
+    </div>
+    <aside id="card-qr" hidden></aside>
+  </div>
+</article>
 </main>
-</body></html>
+</body>
+</html>
