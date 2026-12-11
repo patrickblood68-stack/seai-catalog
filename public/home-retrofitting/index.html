@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Retrofitting</title>
+<meta name="description" content="Plan your Irish home retrofit and find a registered contractor by Eircode or county.">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#"><span aria-hidden="true">⌂</span> Home Retrofitting</a><div><a href="#roadmap">Retrofit Roadmap</a><a class="button" href="#finder">Find a Contractor</a></div></nav></header>
+<main class="wrap">
+<section class="hero">
+<div><p class="eyebrow">Home Energy Upgrades in Ireland</p><h1>A Warmer<br>Home.<br><em>Step by Step.</em></h1><p>Cut heat loss first. Then choose heating,<br class="desktop"> ventilation and renewables that suit your home.</p><a class="button lime" href="#roadmap">Explore the Retrofit Steps</a></div>
+<img src="cottage.webp" alt="Irish cottage with rooftop solar panels">
+</section>
+<section class="roadmap" id="roadmap">
+<div><p class="eyebrow">The Fabric-First Roadmap</p><h2>Seven Steps to a<br> Better Home</h2><p>Plan insulation, airtightness and ventilation together.<br> Size your heating for the upgraded home.</p></div>
+<div class="steps">
+<details open><summary><span>01</span> Assessment &amp; Planning</summary><p>Start with a Building Energy Rating (BER) assessment and identify where your home loses heat. Check grants and financing, then decide whether to upgrade in stages or all at once.</p></details>
+<details><summary><span>02</span> Insulation &amp; Airtightness</summary><p>Survey the roof, walls and floors. Address damp and plan insulation, airtightness and ventilation together before work starts.</p></details>
+<details><summary><span>03</span> Windows &amp; Doors</summary><p>Check existing frames and seals. Coordinate any replacements with ventilation and insulation around the openings.</p></details>
+<details><summary><span>04</span> Ventilation</summary><p>Plan how fresh air enters and moisture leaves the home. Ask how the system will be checked and maintained.</p></details>
+<details><summary><span>05</span> Heating &amp; Hot Water</summary><p>Use a room-by-room heat loss calculation for the upgraded home. Check whether existing radiators and pipework can be reused.</p></details>
+<details><summary><span>06</span> Renewable Electricity</summary><p>Assess roof orientation, shading and household electricity use before sizing solar panels or considering storage.</p></details>
+<details><summary><span>07</span> Post-Works Verification</summary><p>Collect commissioning records and warranties. Ask for a walkthrough of the controls and arrange a post-works BER where required.</p></details>
+</div></section>
+<section class="finder" id="finder"><div><p class="eyebrow">Contractor Finder</p><h2>Find a SEAI Registered<br> Contractor</h2><p>Search by Eircode for contractors who offer home energy upgrades in your area.</p></div>
+<form id="search"><label for="eircode">Your Eircode</label><div class="field"><div class="input"><input id="eircode" name="eircode" placeholder="D6W PV38" aria-describedby="hint"><button type="button" id="voice" aria-label="Say your Eircode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v4m-4 0h8"/></svg></button></div><button class="button" type="submit">Search</button></div>
+<p id="hint">Type or say your Eircode. We use its first three characters to find your area.</p><div id="county-field" hidden><label for="county">County</label><select id="county"></select></div><p id="status" role="status"></p></form></section>
+<section id="results" class="results" hidden><h2 id="results-title"></h2><p id="snapshot"></p><label for="service">Filter by service</label><select id="service"></select><div id="cards"></div><button class="button" id="more" type="button">Show More Contractors</button></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#"><span aria-hidden="true">⌂</span> Home Retrofitting</a></div></footer>
+<dialog id="card"><button class="button close" type="button" aria-label="Close business card">Close</button><div id="card-content"></div></dialog>
+</body></html>

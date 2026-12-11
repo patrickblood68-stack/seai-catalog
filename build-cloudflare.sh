@@ -5,7 +5,8 @@ mkdir -p dist
 cp public/404.html public/robots.txt llms.txt llms-full.txt dist/
 cp -R data schemas inventory dist/
 python3 render_public_guides.py
-cp -R public/c dist/
+cp -R public/c public/home-retrofitting dist/
+cp registers/individual-contractors.json dist/home-retrofitting/contractors.json
 python3 - <<'PY'
 from pathlib import Path
 
