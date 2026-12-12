@@ -40,11 +40,14 @@ def result_rows(page):
     for row in re.findall(r'<tr class="Grid(?:Alternating)?RowStyle">(.*?)</tr>', page, re.S):
         values = [unescape(re.sub(r"<[^>]+>", "", cell)).strip()
                   for cell in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
-        contractor_id, name, _, _, _, location, areas, measures = values
+        contractor_id, name, phone, mobile, email, location, areas, measures = values
         yield {
             "id": contractor_id,
             "name": name,
             "locatedIn": location,
+            "phone": phone,
+            "mobile": mobile,
+            "email": email,
             "serviceAreas": sorted({part.strip() for part in areas.split(",") if part.strip()}),
             "measures": sorted({part.strip() for part in measures.split(",") if part.strip()}),
         }
@@ -98,6 +101,7 @@ def merge_contractors(location_results):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checked", type=date.fromisoformat, required=True, help="Date of the register check in YYYY-MM-DD format")
+    parser.add_argument("--output", type=Path, default=SNAPSHOT, help="Destination JSON file")
     args = parser.parse_args()
     session = build_opener(HTTPCookieProcessor(CookieJar()))
     form = request(session)
@@ -115,9 +119,9 @@ def main():
         "locationCounts": {label: len(rows) for label, rows in results},
         "contractors": merge_contractors(results),
     }
-    candidate = Path(SNAPSHOT).with_suffix(".tmp")
+    candidate = args.output.with_suffix(".tmp")
     candidate.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    candidate.replace(SNAPSHOT)
+    candidate.replace(args.output)
 
 
 if __name__ == "__main__":

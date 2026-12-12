@@ -76,6 +76,7 @@ function publishContractor(row) {
   const id = row.id;
   if (!/^\d+$/.test(id)) throw new Error('Invalid contractor identifier');
   const contact = contacts[id];
+  const telephone = contact?.telephone || contact?.mobile;
   const location = contact?.location || row.locatedIn;
   const counties = [...new Set(row.serviceAreas.flatMap(area => coverage[area] || []))].sort();
   const measures = [...contractorMeasures(row).keys()];
@@ -88,7 +89,7 @@ function publishContractor(row) {
     name: row.name,
     identifier: {'@type': 'PropertyValue', propertyID: 'SEAI Number', value: id},
     ...(location && {location: {'@type': 'Place', name: location}}),
-    ...(contact?.telephone && {telephone: contact.telephone}),
+    ...(telephone && {telephone}),
     ...(contact?.email && {email: contact.email}),
     ...(counties.length && {areaServed: counties.map(name => ({'@type': 'AdministrativeArea', name}))}),
     ...(measures.length && {hasOfferCatalog: {
@@ -101,7 +102,7 @@ function publishContractor(row) {
   };
   const measureList = measures.map(name => '<li>' + escape(name) + '</li>').join('');
   const details = [
-    contact?.telephone && `<a href="tel:${escape(contact.telephone)}">${escape(contact.phone)}</a>`,
+    telephone && `<a href="tel:${escape(telephone)}">${escape(contact.phone || telephone)}</a>`,
     contact?.email && `<a href="mailto:${escape(contact.email)}">${escape(contact.email)}</a>`,
   ].filter(Boolean);
   const html = `<article id="card" class="business-card" data-contractor-id="${id}">

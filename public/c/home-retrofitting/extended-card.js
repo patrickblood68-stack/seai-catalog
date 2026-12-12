@@ -137,13 +137,14 @@ function contactActions(contractor, contact, url) {
   contacts.download = 'contractor-' + contractor.id + '.vcf';
   const download = action('Download', 'download', URL.createObjectURL(downloadGraphic(contractor, contact, url)));
   download.download = 'contractor-' + contractor.id + '.svg';
+  const telephone = contact?.telephone || contact?.mobile;
   const whatsapp = contact?.mobile && 'https://wa.me/' + contact.mobile.replace(/\D/g, '');
   const sms = (/iPad|iPhone|iPod/.test(navigator.userAgent) ? 'sms:&body=' : 'sms:?body=') + body;
   const ai = 'https://chatgpt.com/?q=' + encodeURIComponent(
     'Find publicly available information about ' + name + ' in ' + (contractor.locatedIn || 'Ireland')
     + ', contractor registration number ' + contractor.id + '. Cite sources and distinguish confirmed facts from claims.');
   actions.append(
-    action('Call', 'call', contact?.telephone && 'tel:' + contact.telephone),
+    action('Call', 'call', telephone && 'tel:' + telephone),
     action('WhatsApp', 'whatsapp', whatsapp),
     action('Email', 'email', contact?.email && 'mailto:' + contact.email),
     contacts, download,

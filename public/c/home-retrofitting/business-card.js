@@ -43,11 +43,12 @@ function addHeading(contractor, contact) {
 
 function addContact(contact, registrationNumber) {
   const row = element('p', '', 'card-contact');
-  if (contact) row.append(link(contact.phone, 'tel:' + contact.telephone));
-  if (contact && registrationNumber) row.append(document.createTextNode(' · '));
+  const number = contact?.telephone || contact?.mobile;
+  if (number) row.append(link(contact.phone || number, 'tel:' + number));
+  if (number && registrationNumber) row.append(document.createTextNode(' · '));
   if (registrationNumber) row.append(document.createTextNode('SEAI No. ' + registrationNumber));
   if (row.hasChildNodes()) info.append(row);
-  if (contact) {
+  if (contact?.email) {
     const email = element('p', '', 'card-contact');
     email.append(link(contact.email, 'mailto:' + contact.email));
     info.append(email);
