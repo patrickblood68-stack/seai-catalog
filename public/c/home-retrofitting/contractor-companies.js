@@ -1,13 +1,22 @@
 // Company details from GitHub research and short excerpts from the linked SoloCheck summaries.
 export const companies = {
   "10004": {
-    "match": "candidate",
+    "match": "confirmed",
     "name": "Update Heating Limited",
     "checkedOn": "2026-11-20",
     "url": "https://www.solocheck.ie/Irish-Business/Update-Boiler-Services-376737",
-    "researchNote": "SoloCheck links the business name Update Boiler Services to Update Heating Limited. The company summary and CRO number still need confirmation.",
     "excerpt": "This Registered Business Name is owned by the company Update Heating Limited",
-    "excerptReadOn": "2026-12-12"
+    "excerptReadOn": "2026-12-12",
+    "croNumber": "94966",
+    "status": "Normal",
+    "incorporatedOn": "1983-05-31",
+    "registeredAddress": {
+      "text": "Castlecoote House, Castlecoote, Co. Roscommon",
+      "completeness": "full"
+    },
+    "businessName": "Update Boiler Services",
+    "businessNameNumber": "376737",
+    "croSource": "https://opendata.cro.ie/dataset/companies/resource/3fef41bc-b8f4-4b10-8434-ce51c29b1bba"
   },
   "10012": {
     "match": "confirmed",

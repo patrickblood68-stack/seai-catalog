@@ -58,6 +58,8 @@ function addCompanyDetails(contractorId) {
   const rows = [
     [confirmed ? 'CRO Number' : 'Possible Match CRO Number', match.croNumber || 'Unconfirmed'],
     ['Register Status', match.status],
+    ['Registered Business Name', match.businessName],
+    ['Business Name Number', match.businessNameNumber],
     ['Incorporated', match.incorporatedOn],
     [address?.completeness === 'partial' ? 'Partial Registered Address' : 'Registered Address', address?.text],
     ['Shareholders', match.shareholders],
@@ -93,6 +95,14 @@ function addCompanyDetails(contractorId) {
     row.append(document.createTextNode(' · Checked '), date);
   }
   details.append(row);
+  if (match.croSource) {
+    const attribution = element('p', '');
+    const cro = link('CRO Company Records ↗', match.croSource);
+    cro.target = '_blank';
+    cro.rel = 'noopener';
+    attribution.append(cro, document.createTextNode(' · Irish Public Sector Data, CC BY 4.0'));
+    details.append(attribution);
+  }
   info.append(details);
 }
 
