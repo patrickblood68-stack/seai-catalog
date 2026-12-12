@@ -13,3 +13,7 @@ because they have the same canonical URL and matching visible main text.
 To validate locally, run `python -m pip install -r requirements.txt` and
 `python validate.py`. GitHub Actions runs the same check. To publish the
 static catalog, serve catalog.json, data/, schemas/, llms.txt and llms-full.txt.
+
+The Home Retrofitting release checks and grant/PDF review process are described
+in [AUDIT.md](AUDIT.md). Cloudflare Pages checks the generated files on every
+build and publishes a deduplicated PDF audit index.

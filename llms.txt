@@ -7,6 +7,7 @@
 - [Fabric-First Roadmap](/c/home-retrofitting/): Seven steps for planning an Irish home retrofit, with matching HowTo data.
 - [About Home Retrofitting](/c/home-retrofitting/about/): Site operator and scope.
 - [Contractor Directory](/c/home-retrofitting/contractors/): Browse contractor profiles by county served and registered measure.
+- [County PDF Audit Index](/c/home-retrofitting/guides/audit-index.json): One record per unique PDF, with a SHA-256 hash and every published county path.
 - [Home Retrofitting Sitemap](/c/home-retrofitting/sitemap.xml): Roadmap, directory, county pages and contractor profiles.
 
 ## Catalog

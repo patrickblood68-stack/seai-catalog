@@ -58,3 +58,6 @@ python3 publish_county_resources.py
 
 # Generate crawlable contractor cards and structured data from the published register.
 node render_retrofit_schema.mjs
+
+# Run the release checks against the generated Pages output.
+python3 verify_site_audit.py
