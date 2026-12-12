@@ -1,5 +1,5 @@
 import { qrcode } from './qrcode.mjs';
-import { loadDirectory, contractorMeasures, element } from './directory.js';
+import { loadDirectory, element } from './directory.js';
 import { renderExtendedCard } from './extended-card.js';
 
 import { contacts } from './contractor-contacts.js';
@@ -37,22 +37,6 @@ function addHeading(contractor, contact) {
   heading.textContent = contractor.name;
   if (id === '14466') {
     heading.replaceChildren(document.createTextNode('Jim Mullin'), element('span', 'Plumbing & Heating'));
-  }
-  const place = contact?.location || contractor.locatedIn;
-  if (place) info.append(element('p', place, 'card-location'));
-}
-
-function addContact(contact, registrationNumber) {
-  const row = element('p', '', 'card-contact');
-  const number = contact?.telephone || contact?.mobile;
-  if (number) row.append(link(contact.phone || number, 'tel:' + number));
-  if (number && registrationNumber) row.append(document.createTextNode(' · '));
-  if (registrationNumber) row.append(document.createTextNode('SEAI No. ' + registrationNumber));
-  if (row.hasChildNodes()) info.append(row);
-  if (contact?.email) {
-    const email = element('p', '', 'card-contact');
-    email.append(link(contact.email, 'mailto:' + contact.email));
-    info.append(email);
   }
 }
 
@@ -92,10 +76,8 @@ function addCompanyDetails(contractorId) {
   info.append(details);
 }
 
-function showOverview(contractor, contact) {
-  const measures = [...contractorMeasures(contractor).keys()];
-  if (measures.length) heading.after(element('p', measures.join(' · '), 'card-summary'));
-  addContact(contact, contractor.id);
+function showOverview(contractor) {
+  info.append(element('p', 'SEAI Number: ' + contractor.id, 'card-contact'));
   addCompanyDetails(contractor.id);
 
   const fullUrl = cardUrl('profile');
@@ -133,7 +115,7 @@ async function showCard() {
       renderExtendedCard(card, contractor, contact, cardUrl(), cardUrl('profile'));
     } else {
       addHeading(contractor, contact);
-      showOverview(contractor, contact);
+      showOverview(contractor);
       status.remove();
     }
   } catch {
