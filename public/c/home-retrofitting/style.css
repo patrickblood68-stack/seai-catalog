@@ -204,3 +204,16 @@ a.extended-tile:hover { background: #d7ecdc; border-color: #9dc7aa }
   .extended-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .extended-pdfs { grid-template-columns: minmax(0, 1fr) }
 }
+
+.card-company {
+  margin-top: 1rem;
+  padding: .8rem 1rem;
+  background: #eaf3ec;
+  border: 1px solid #d5e5d8;
+  border-radius: .65rem;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+.card-company h2 { font: 750 1rem/1.3 system-ui, sans-serif; margin-bottom: .35rem }
+.card-company p + p { margin-top: .18rem }
+.card-company a { color: #164f3a; font-weight: 700 }

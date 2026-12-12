@@ -3,6 +3,7 @@ import { loadDirectory, contractorMeasures, element } from './directory.js';
 import { renderExtendedCard } from './extended-card.js';
 
 import { contacts } from './contractor-contacts.js';
+import { companies } from './contractor-companies.js';
 
 const card = document.querySelector('#card');
 const query = new URLSearchParams(location.search);
@@ -55,10 +56,47 @@ function addContact(contact, registrationNumber) {
   }
 }
 
+function addCompanyDetails(contractorId) {
+  const match = companies[contractorId];
+  const details = element('section', '', 'card-company');
+  details.append(element('h2', 'Company Details'));
+  if (!match) {
+    details.append(element('p', 'CRO Details Not Yet Matched'));
+    info.append(details);
+    return;
+  }
+
+  const confirmed = match.match === 'confirmed';
+  details.append(element('p', confirmed ? match.name : 'Possible Match: ' + match.name));
+  if (match.croNumber) {
+    const label = confirmed ? 'CRO Number: ' : 'Possible Match CRO Number: ';
+    details.append(element('p', label + match.croNumber));
+  } else {
+    details.append(element('p', 'CRO Number Unconfirmed'));
+  }
+  if (confirmed && match.status) details.append(element('p', 'Register Status: ' + match.status));
+  if (confirmed && match.incorporatedOn) {
+    details.append(element('p', 'Incorporated: ' + match.incorporatedOn));
+  }
+  const source = link('View SoloCheck Record ↗', match.url);
+  source.target = '_blank';
+  source.rel = 'noopener';
+  const row = element('p', '');
+  row.append(source);
+  if (match.checkedOn) {
+    const date = element('time', match.checkedOn);
+    date.dateTime = match.checkedOn;
+    row.append(document.createTextNode(' · Checked '), date);
+  }
+  details.append(row);
+  info.append(details);
+}
+
 function showOverview(contractor, contact) {
   const measures = [...contractorMeasures(contractor).keys()];
   if (measures.length) heading.after(element('p', measures.join(' · '), 'card-summary'));
   addContact(contact, contractor.id);
+  addCompanyDetails(contractor.id);
 
   const fullUrl = cardUrl('profile');
   const code = qrcode(0, 'M');
