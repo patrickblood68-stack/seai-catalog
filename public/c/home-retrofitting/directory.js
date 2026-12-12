@@ -13,6 +13,15 @@ export function loadDirectory() {
   });
 }
 
+const dateFormatter = new Intl.DateTimeFormat('en-IE', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+
+export function formatDate(value) {
+  const date = new Date(value + 'T00:00:00Z');
+  return Number.isNaN(date.getTime()) ? value : dateFormatter.format(date);
+}
+
 export function element(tag, text, className) {
   const node = document.createElement(tag);
   node.textContent = text;

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 const importBrowserModule = file => import(
   'data:text/javascript;base64,' + readFileSync(new URL(file, import.meta.url)).toString('base64')
 );
-const { contractorMeasures, coverage } = await importBrowserModule('./public/c/home-retrofitting/directory.js');
+const { contractorMeasures, coverage, formatDate } = await importBrowserModule('./public/c/home-retrofitting/directory.js');
 const { contacts } = await importBrowserModule('./public/c/home-retrofitting/contractor-contacts.js');
 
 const output = 'dist/c/home-retrofitting';
@@ -116,7 +116,7 @@ ${counties.length ? '<p>Counties Served: ' + escape(counties.join(', ')) + '</p>
 </div>
 ${details.length ? '<section class="extended-section"><h2>Contact</h2><p>' + details.join(' · ') + '</p></section>' : ''}
 ${measures.length ? '<section class="extended-section"><h2>Measures Offered</h2><ul>' + measureList + '</ul></section>' : ''}
-${row.checked ? '<p class="extended-checked">Last Checked: <time datetime="' + escape(row.checked) + '">' + escape(row.checked) + '</time></p>' : ''}
+${row.checked ? '<p class="extended-checked">Last Checked: <time datetime="' + escape(row.checked) + '">' + escape(formatDate(row.checked)) + '</time></p>' : ''}
 </article>`;
   const target = join(output, 'contractors', id);
   mkdirSync(target, {recursive: true});

@@ -1,5 +1,5 @@
 import { qrcode } from './qrcode.mjs';
-import { contractorMeasures, coverage, element } from './directory.js';
+import { contractorMeasures, coverage, element, formatDate } from './directory.js';
 
 const vectorPaths = {
   call: 'M6 3H3v3c0 8.3 6.7 15 15 15h3v-4l-5-2-2 2c-3-1-6-4-7-7l2-2-2-5Z',
@@ -218,7 +218,7 @@ export function renderExtendedCard(card, contractor, contact, overviewUrl, profi
   card.classList.add('extended-card');
   card.replaceChildren(intro, actions, services, resources);
   if (contractor.checked) {
-    const date = element('time', contractor.checked);
+    const date = element('time', formatDate(contractor.checked));
     date.dateTime = contractor.checked;
     const checked = element('p', 'Last Checked: ', 'extended-checked');
     checked.append(date);

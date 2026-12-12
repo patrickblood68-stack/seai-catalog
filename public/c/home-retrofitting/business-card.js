@@ -1,5 +1,5 @@
 import { qrcode } from './qrcode.mjs';
-import { loadDirectory, element } from './directory.js';
+import { loadDirectory, element, formatDate } from './directory.js';
 import { renderExtendedCard } from './extended-card.js';
 
 import { contacts } from './contractor-contacts.js';
@@ -56,11 +56,11 @@ function addCompanyDetails(contractorId) {
   const address = match.registeredAddress;
   const shared = match.sharedEircode;
   const rows = [
-    [confirmed ? 'CRO Number' : 'Possible Match CRO Number', match.croNumber || 'Unconfirmed'],
+    [confirmed ? 'CRO Company Number' : 'Possible Match CRO Company Number', match.croNumber || 'Unconfirmed'],
     ['Register Status', match.status],
-    ['Registered Business Name', match.businessName],
-    ['Business Name Number', match.businessNameNumber],
-    ['Incorporated', match.incorporatedOn],
+    ['Registered Trading Name', match.businessName],
+    ['Trading Name Registration Number', match.businessNameNumber],
+    ['Incorporated', match.incorporatedOn && formatDate(match.incorporatedOn)],
     [address?.completeness === 'partial' ? 'Partial Registered Address' : 'Registered Address', address?.text],
     ['Shareholders', match.shareholders],
     ['Other Irish Directorships', match.otherDirectorships],
@@ -81,7 +81,7 @@ function addCompanyDetails(contractorId) {
     const excerpt = element('blockquote', '', 'card-company-excerpt');
     excerpt.cite = match.url;
     excerpt.append(element('p', '“' + match.excerpt + '”'),
-      element('cite', 'SoloCheck Excerpt' + (match.excerptReadOn ? ' · Read ' + match.excerptReadOn : '')));
+      element('cite', 'SoloCheck Excerpt' + (match.excerptReadOn ? ' · Read ' + formatDate(match.excerptReadOn) : '')));
     details.append(excerpt);
   }
   const source = link('View SoloCheck Record ↗', match.url);
@@ -90,7 +90,7 @@ function addCompanyDetails(contractorId) {
   const row = element('p', '');
   row.append(source);
   if (match.checkedOn) {
-    const date = element('time', match.checkedOn);
+    const date = element('time', formatDate(match.checkedOn));
     date.dateTime = match.checkedOn;
     row.append(document.createTextNode(' · Checked '), date);
   }
