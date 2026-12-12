@@ -11,8 +11,8 @@
 
 ## Catalog
 
-- [Catalog](catalog.json): Dataset paths and citation field.
-- [Source records](data/source-pages-v1.json): Page metadata, headings and related records.
-- [JSON Schema](schemas/source-page-v1.json): Record validation.
+- [Catalog](/catalog.json): Dataset paths and citation field.
+- [Source records](/data/source-pages-v1.json): Page metadata, headings and related records.
+- [JSON Schema](/schemas/source-page-v1.json): Record validation.
 - [Checked evidence](/data/page-evidence-v1.json): Guidance summaries with check dates, review dates and source URLs.
-- [Agent guide](llms-full.txt): How to find and cite a source.
+- [Agent guide](/llms-full.txt): How to find and cite a source.

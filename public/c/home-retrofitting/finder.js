@@ -1,5 +1,5 @@
 import { routing } from './routing.js';
-import { coverage, loadDirectory, contractorDetails, element } from './directory.js';
+import { counties, countiesServed, loadDirectory, contractorDetails, element } from './directory.js';
 
 const form = document.querySelector('#search');
 const eircode = document.querySelector('#eircode');
@@ -11,7 +11,6 @@ const results = document.querySelector('#results');
 const more = document.querySelector('#more');
 const voice = document.querySelector('#voice');
 const voiceStatus = document.querySelector('#voice-status');
-const counties = Object.values(coverage).flat().sort();
 const pageSize = 24;
 let directory;
 let request = 0;
@@ -82,7 +81,7 @@ async function findContractors(name) {
     const data = await directory;
     if (current !== request) return;
     const local = entry => (entry.locatedIn || '').replace(/^Co /, '').replace(/^Dublin .*/, 'Dublin') === name;
-    matches = data.filter(entry => entry.serviceAreas.some(area => coverage[area]?.includes(name)));
+    matches = data.filter(entry => countiesServed(entry.serviceAreas).includes(name));
     matches.sort((a, b) => Number(local(b)) - Number(local(a)) || a.name.localeCompare(b.name, 'en-IE'));
     status.textContent = matches.length
       ? matches.length.toLocaleString('en-IE') + ' Contractors Serving ' + name
@@ -149,11 +148,14 @@ const digits = {
 const spokenLetters = {
   ay: 'A', bee: 'B', see: 'C', dee: 'D', ee: 'E', eff: 'F', aitch: 'H',
   kay: 'K', en: 'N', pee: 'P', ar: 'R', tee: 'T', vee: 'V', doubleyou: 'W',
-  ex: 'X', why: 'Y',
+  ex: 'X', why: 'Y', alfa: 'A', alpha: 'A', bravo: 'B', charlie: 'C',
+  delta: 'D', echo: 'E', foxtrot: 'F', hotel: 'H', kilo: 'K', november: 'N',
+  papa: 'P', romeo: 'R', tango: 'T', victor: 'V', whiskey: 'W', whisky: 'W',
+  xray: 'X', yankee: 'Y',
 };
 
 function transcribe(value) {
-  const words = value.toLowerCase().replace(/double\s+u/g, 'doubleyou').match(/[a-z0-9]+/g) || [];
+  const words = value.toLowerCase().replace(/double[\s-]+[uw]\b/g, 'doubleyou').replace(/x[\s-]+ray\b/g, 'xray').match(/[a-z0-9]+/g) || [];
   return normalise(words.map(word => digits[word] || spokenLetters[word] || word).join(''));
 }
 
@@ -166,6 +168,7 @@ if (!SpeechRecognition) {
   const recognition = new SpeechRecognition();
   recognition.lang = 'en-IE';
   recognition.maxAlternatives = 5;
+  recognition.interimResults = false;
   let listening = false;
   voice.addEventListener('click', () => {
     if (listening) {
@@ -191,7 +194,12 @@ if (!SpeechRecognition) {
     if (event.error !== 'aborted') voiceStatus.textContent = 'Voice Search could not hear your Eircode. Try again or type it.';
   };
   recognition.onresult = event => {
-    const alternatives = Array.from(event.results[0], alternative => transcribe(alternative.transcript));
+    const finalResults = Array.from(event.results || []).filter(result => result.isFinal);
+    if (!finalResults.length) return;
+    const phrases = finalResults.reduce((prefixes, result) =>
+      prefixes.flatMap(prefix => Array.from(result, alternative => prefix + ' ' + alternative.transcript))
+        .slice(0, recognition.maxAlternatives), ['']);
+    const alternatives = phrases.map(transcribe);
     const code = alternatives.find(value => validCode(value) && routing[value.slice(0, 3)]);
     if (!code) {
       voiceStatus.textContent = 'Could not recognise a full Eircode. Try again or type it.';

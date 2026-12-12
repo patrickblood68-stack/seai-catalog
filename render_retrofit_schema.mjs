@@ -4,7 +4,7 @@ import { join } from 'node:path';
 const importBrowserModule = file => import(
   'data:text/javascript;base64,' + readFileSync(new URL(file, import.meta.url)).toString('base64')
 );
-const { contractorMeasures, coverage, formatDate } = await importBrowserModule('./public/c/home-retrofitting/directory.js');
+const { contractorMeasures, counties, countiesServed, formatDate } = await importBrowserModule('./public/c/home-retrofitting/directory.js');
 const { contacts } = await importBrowserModule('./public/c/home-retrofitting/contractor-contacts.js');
 
 const output = 'dist/c/home-retrofitting';
@@ -49,6 +49,11 @@ const roadmapSchema = {
 writeFileSync(roadmapFile, roadmap.replace('</head>',
   '<link rel="canonical" href="' + escape(home) + '">\n' + jsonLd(roadmapSchema) + '\n</head>'));
 
+const aboutFile = join(output, 'about/index.html');
+const about = readFileSync(aboutFile, 'utf8');
+writeFileSync(aboutFile, about.replace('</head>',
+  '<link rel="canonical" href="' + escape(home + 'about/') + '">\n</head>'));
+
 function page({ title, url, base, html, schema, interactive = false }) {
   return `<!doctype html>
 <html lang="en-IE">
@@ -78,7 +83,7 @@ function publishContractor(row) {
   const contact = contacts[id];
   const telephone = contact?.telephone || contact?.mobile;
   const location = contact?.location || row.locatedIn;
-  const counties = [...new Set(row.serviceAreas.flatMap(area => coverage[area] || []))].sort();
+  const counties = countiesServed(row.serviceAreas);
   const measures = [...contractorMeasures(row).keys()];
   const url = directoryUrl + id + '/';
   const schema = {
@@ -144,11 +149,10 @@ function publishIndex(path, title, body, intro = '') {
   if (path) urls.push(url);
 }
 
-const counties = Object.values(coverage).flat().sort();
 const profiles = rows.map(row => ({
   row,
   measures: [...contractorMeasures(row).keys()],
-  countiesServed: new Set(row.serviceAreas.flatMap(area => coverage[area] || [])),
+  countiesServed: new Set(countiesServed(row.serviceAreas)),
 }));
 publishIndex('', 'Contractor Directory', list(counties.map(county =>
   anchor('contractors/county/' + slug(county) + '/', county)))

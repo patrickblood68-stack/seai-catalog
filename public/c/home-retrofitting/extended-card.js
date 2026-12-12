@@ -1,5 +1,5 @@
 import { qrcode } from './qrcode.mjs';
-import { contractorMeasures, coverage, element, formatDate } from './directory.js';
+import { contractorMeasures, counties, countiesServed, element, formatDate } from './directory.js';
 
 const vectorPaths = {
   call: 'M6 3H3v3c0 8.3 6.7 15 15 15h3v-4l-5-2-2 2c-3-1-6-4-7-7l2-2-2-5Z',
@@ -80,7 +80,7 @@ function tile(label, iconName, href) {
 function action(label, iconName, href) {
   const item = tile(label, iconName, href);
   if (!href) {
-    item.setAttribute('aria-disabled', 'true');
+    item.classList.add('extended-tile-unavailable');
     item.append(element('small', 'Unavailable'));
   }
   return item;
@@ -93,9 +93,9 @@ function vCardText(text) {
 function vCard(contractor, contact, url) {
   const name = vCardText(contractor.name);
   const fields = ['BEGIN:VCARD', 'VERSION:3.0', 'N:' + name + ';;;;', 'FN:' + name, 'ORG:' + name];
-  if (contact?.telephone) fields.push('TEL;TYPE=WORK,VOICE:' + contact.telephone);
-  if (contact?.mobile) fields.push('TEL;TYPE=WORK,CELL:' + contact.mobile);
-  if (contact?.email) fields.push('EMAIL;TYPE=WORK,INTERNET:' + contact.email);
+  if (contact.telephone) fields.push('TEL;TYPE=WORK,VOICE:' + contact.telephone);
+  if (contact.mobile) fields.push('TEL;TYPE=WORK,CELL:' + contact.mobile);
+  if (contact.email) fields.push('EMAIL;TYPE=WORK,INTERNET:' + vCardText(contact.email));
   fields.push('URL:' + url, 'END:VCARD', '');
   return new Blob([fields.join('\r\n')], {type: 'text/vcard;charset=utf-8'});
 }
@@ -110,9 +110,11 @@ function downloadGraphic(contractor, contact, url) {
     Array.from({length: moduleCount}, (_, x) => code.isDark(y, x)
       ? 'M' + (x * pixels) + ' ' + (y * pixels) + 'h4v4h-4z' : '').join('')
   ).join('');
-  const escape = value => String(value).replace(/[&<>]/g, character => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;',
-  })[character]);
+  const escape = value => String(value)
+    .replace(/[\u0000-\u001f\u007f-\u009f\ufffe\uffff]/g, '')
+    .replace(/[&<>"']/g, character => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;',
+    })[character]);
   const details = [contact?.location || contractor.locatedIn,
     'SEAI Number ' + contractor.id, contact?.phone, contact?.email].filter(Boolean);
   const labels = details.map((detail, index) =>
@@ -129,24 +131,60 @@ function downloadGraphic(contractor, contact, url) {
   return new Blob([graphic], {type: 'image/svg+xml'});
 }
 
+function internationalPhone(value, location) {
+  const clean = (value || '').trim().replace(/[\s().-]/g, '').replace(/^00/, '+');
+  if (/^\+[1-9]\d{6,14}$/.test(clean)) return clean;
+  if (/^(?:353|44)\d{8,10}$/.test(clean)) return '+' + clean;
+  if (!/^0[1-9]\d{7,9}$/.test(clean)) return '';
+  const northernCounties = /^(Antrim|Armagh|Derry|Down|Fermanagh|Tyrone)$/i;
+  if (northernCounties.test(location || '')) return '+44' + clean.slice(1);
+  return clean.startsWith('048') ? '+4428' + clean.slice(3) : '+353' + clean.slice(1);
+}
+
+function downloadAction(label, iconName, filename, makeBlob) {
+  const button = element('button', '', 'extended-tile');
+  button.type = 'button';
+  button.append(icon(iconName), element('span', label));
+  button.addEventListener('click', () => {
+    const url = URL.createObjectURL(makeBlob());
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    try {
+      link.click();
+    } finally {
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    }
+  });
+  return button;
+}
+
 function contactActions(contractor, contact, url) {
   const actions = element('div', '', 'extended-grid');
   const name = contractor.name;
   const body = encodeURIComponent(name + ' · ' + url);
-  const contacts = action('Save To Contacts', 'contact', URL.createObjectURL(vCard(contractor, contact, url)));
-  contacts.download = 'contractor-' + contractor.id + '.vcf';
-  const download = action('Download', 'download', URL.createObjectURL(downloadGraphic(contractor, contact, url)));
-  download.download = 'contractor-' + contractor.id + '.svg';
-  const telephone = contact?.telephone || contact?.mobile;
-  const whatsapp = contact?.mobile && 'https://wa.me/' + contact.mobile.replace(/\D/g, '');
-  const sms = (/iPad|iPhone|iPod/.test(navigator.userAgent) ? 'sms:&body=' : 'sms:?body=') + body;
+  const telephone = internationalPhone(contact?.telephone, contractor.locatedIn);
+  const mobile = internationalPhone(contact?.mobile, contractor.locatedIn);
+  const email = /^[^\s@<>;,]+@[^\s@<>;,]+\.[^\s@<>;,]+$/.test(contact?.email || '') ? contact.email : '';
+  const contactDetails = {telephone, mobile, email};
+  const contacts = downloadAction('Save To Contacts', 'contact', 'contractor-' + contractor.id + '.vcf',
+    () => vCard(contractor, contactDetails, url));
+  const download = downloadAction('Download', 'download', 'contractor-' + contractor.id + '.svg',
+    () => downloadGraphic(contractor, contact, url));
+  const callNumber = telephone || mobile;
+  const whatsapp = mobile && 'https://wa.me/' + mobile.slice(1);
+  const appleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const sms = (appleMobile ? 'sms:&body=' : 'sms:?body=') + body;
   const ai = 'https://chatgpt.com/?q=' + encodeURIComponent(
     'Find publicly available information about ' + name + ' in ' + (contractor.locatedIn || 'Ireland')
     + ', contractor registration number ' + contractor.id + '. Cite sources and distinguish confirmed facts from claims.');
   actions.append(
-    action('Call', 'call', telephone && 'tel:' + telephone),
+    action('Call', 'call', callNumber && 'tel:' + callNumber),
     action('WhatsApp', 'whatsapp', whatsapp),
-    action('Email', 'email', contact?.email && 'mailto:' + contact.email),
+    action('Email', 'email', email && 'mailto:' + email),
     contacts, download,
     action('AI Search', 'ai', ai),
     action('Share On WhatsApp', 'whatsapp', 'https://wa.me/?text=' + body),
@@ -167,7 +205,7 @@ async function showResources(container, contractor, county, measures) {
     status.textContent = 'County resources are unavailable for this contractor.';
     return;
   }
-  const topics = new Set(['ber-and-retrofit', ...measures.map(measure => measureInfo[measure]?.[1])]);
+  const topics = new Set(['ber-and-retrofit', ...measures.map(measure => measureInfo[measure]?.[1]).filter(Boolean)]);
   try {
     const response = await fetch(new URL('./guides/' + county.toLowerCase() + '/index.json', import.meta.url));
     if (!response.ok) throw new Error('County resources unavailable');
@@ -192,7 +230,6 @@ async function showResources(container, contractor, county, measures) {
 
 export function renderExtendedCard(card, contractor, contact, overviewUrl, profileUrl) {
   const measures = [...contractorMeasures(contractor).keys()];
-  const counties = Object.values(coverage).flat();
   const location = contractor.locatedIn?.replace(/^Co\.?\s+/i, '').replace(/^Dublin\s.+$/i, 'Dublin');
   const county = counties.find(name => name.toLowerCase() === location?.toLowerCase());
   const back = element('a', '← Business Card', 'extended-back');
@@ -202,7 +239,7 @@ export function renderExtendedCard(card, contractor, contact, overviewUrl, profi
     element('p', contact?.location || contractor.locatedIn || ''),
     element('p', 'SEAI Number: ' + contractor.id));
   if (contractor.oneStopShop) intro.append(element('p', 'One Stop Shop'));
-  const listedCounties = [...new Set(contractor.serviceAreas.flatMap(area => coverage[area] || []))].sort();
+  const listedCounties = countiesServed(contractor.serviceAreas);
   if (listedCounties.length) intro.append(element('p', 'Counties Served: ' + listedCounties.join(', ')));
 
   const actions = element('section', '', 'extended-section');

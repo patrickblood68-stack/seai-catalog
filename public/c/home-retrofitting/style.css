@@ -15,9 +15,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 1.5rem }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif }
 a { color: inherit; text-underline-offset: .24em }
 button, input, select { font: inherit }
-:focus-visible { outline: 3px solid #728d34; outline-offset: 4px }
+:focus-visible { outline: 3px solid #183b2c; outline-offset: 3px; box-shadow: 0 0 0 3px #fff }
 h1, h2, h3, p { margin: 0 }
-h1, h2 { font: 400 clamp(2.4rem, 5vw, 4.1rem)/1.04 Georgia, serif; letter-spacing: -.05em; text-wrap: balance }
+h1, h2 { font: 400 clamp(2.4rem, 5vw, 4.1rem)/1.04 Georgia, serif; letter-spacing: -.03em; text-wrap: balance }
 h1 { font-size: clamp(3.2rem, 6.8vw, 6.4rem) }
 h1 em { color: var(--lime); display: block }
 h3 { line-height: 1.25 }
@@ -162,7 +162,7 @@ footer .bar { flex-wrap: wrap; padding-block: .85rem }
 .card-qr-link { display: grid; justify-items: center; color: #164f3a; font-weight: 750 }
 .card-qr-link img { display: block; width: min(230px, 100%); height: auto; aspect-ratio: 1; image-rendering: pixelated }
 .card-scan-label { text-decoration: none; font-size: .88rem }
-@media (max-width: 650px) {
+@media (max-width: 700px) {
   .card-content { grid-template-columns: minmax(0, 1fr) }
   #card-qr { border-top: 1px solid var(--line); padding-top: .8rem }
 }
@@ -193,10 +193,11 @@ footer .bar { flex-wrap: wrap; padding-block: .85rem }
   font-weight: 720;
   line-height: 1.3;
 }
-a.extended-tile:hover { background: #d7ecdc; border-color: #9dc7aa }
+button.extended-tile { font-family: inherit; cursor: pointer }
+:is(a, button).extended-tile:hover { background: #d7ecdc; border-color: #9dc7aa }
 .extended-tile svg { width: 1.5rem; height: 1.5rem }
 .extended-tile small { font-size: .71rem; font-weight: 650 }
-.extended-tile[aria-disabled=true] { color: #4a6055; background: #f5f7f5 }
+.extended-tile-unavailable { color: #4a6055; background: #f5f7f5; border-style: dashed }
 .extended-pdfs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)) }
 .extended-pdfs .extended-tile { justify-items: start; text-align: left; min-height: 6rem }
 .extended-checked { padding: .85rem clamp(1.35rem, 5vw, 2.8rem); color: #4a6055; font-size: .88rem }

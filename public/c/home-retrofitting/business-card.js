@@ -34,9 +34,7 @@ function addHeading(contractor, contact) {
   mark.setAttribute('aria-hidden', 'true');
   info.prepend(mark);
   heading.textContent = contractor.name;
-  if (id === '14466') {
-    heading.replaceChildren(document.createTextNode('Jim Mullin'), element('span', 'Plumbing & Heating'));
-  }
+
 }
 
 function showOverview(contractor) {

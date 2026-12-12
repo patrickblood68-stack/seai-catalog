@@ -6,6 +6,17 @@ export const coverage = {
   Ulster: 'Cavan Donegal Monaghan'.split(' '),
 };
 
+export const counties = Object.values(coverage).flat().sort();
+const areaKey = name => name.trim().replace(/\s+/g, ' ').toLowerCase();
+const countiesByArea = new Map([
+  ...counties.map(county => [areaKey(county), [county]]),
+  ...Object.entries(coverage).map(([region, matches]) => [areaKey(region), matches]),
+]);
+
+export function countiesServed(serviceAreas) {
+  return [...new Set(serviceAreas.flatMap(area => countiesByArea.get(areaKey(area)) || []))].sort();
+}
+
 export function loadDirectory() {
   return fetch(new URL('./contractors.json', import.meta.url)).then(response => {
     if (!response.ok) throw new Error('Directory unavailable');
@@ -44,12 +55,22 @@ const measureBadges = [
   [/external doors/i, 'Doors', '▯'],
 ];
 
+const measureAcronyms = new Set(['ber', 'dcn', 'dcv', 'ev', 'mvhr', 'pv', 'ufh']);
+
+function measureTitle(text) {
+  return text.replace(/\b[A-Za-z]+\b/g, word => {
+    const lower = word.toLowerCase();
+    if (measureAcronyms.has(lower)) return word.toUpperCase();
+    return word[0].toUpperCase() + word.slice(1);
+  });
+}
+
 export function contractorMeasures(contractor) {
   const badges = new Map();
 
   for (const measure of contractor.measures) {
     const [, label, symbol] = measureBadges.find(([pattern]) => pattern.test(measure))
-      || [null, measure.replace(/\b[a-z]/g, letter => letter.toUpperCase()), '•'];
+      || [null, measureTitle(measure), '•'];
     badges.set(label, symbol);
   }
   return badges;
