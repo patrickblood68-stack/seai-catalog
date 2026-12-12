@@ -1,9 +1,8 @@
 import { qrcode } from './qrcode.mjs';
-import { loadDirectory, element, formatDate } from './directory.js';
+import { loadDirectory, element } from './directory.js';
 import { renderExtendedCard } from './extended-card.js';
 
 import { contacts } from './contractor-contacts.js';
-import { companies } from './contractor-companies.js';
 
 const card = document.querySelector('#card');
 const query = new URLSearchParams(location.search);
@@ -40,75 +39,8 @@ function addHeading(contractor, contact) {
   }
 }
 
-function addCompanyDetails(contractorId) {
-  const match = companies[contractorId];
-  const details = element('section', '', 'card-company');
-  details.append(element('h2', 'Company Details'));
-  if (!match) {
-    details.append(element('p', 'CRO Details Not Yet Matched'));
-    info.append(details);
-    return;
-  }
-
-  const confirmed = match.match === 'confirmed';
-  details.append(element('p', confirmed ? match.name : 'Possible Match: ' + match.name, 'card-company-name'));
-  const facts = element('dl', '', 'card-company-facts');
-  const address = match.registeredAddress;
-  const shared = match.sharedEircode;
-  const rows = [
-    [confirmed ? 'CRO Company Number' : 'Possible Match CRO Company Number', match.croNumber || 'Unconfirmed'],
-    ['Register Status', match.status],
-    ['Registered Trading Name', match.businessName],
-    ['Trading Name Registration Number', match.businessNameNumber],
-    ['Incorporated', match.incorporatedOn && formatDate(match.incorporatedOn)],
-    [address?.completeness === 'partial' ? 'Partial Registered Address' : 'Registered Address', address?.text],
-    ['Shareholders', match.shareholders],
-    ['Other Irish Directorships', match.otherDirectorships],
-    ['Other Companies Now Closed', match.otherCompaniesClosed],
-    ['Other Companies At The Same Eircode', shared && (shared.qualifier === 'at_least' ? 'At Least ' : '') + shared.count],
-  ];
-  for (const [label, value] of rows) {
-    if (value === undefined || value === null || value === '') continue;
-    facts.append(element('dt', label), element('dd', String(value)));
-  }
-  details.append(facts);
-  if (match.researchNote) {
-    const note = element('p', '', 'card-company-note');
-    note.append(element('strong', 'Research Note. '), document.createTextNode(match.researchNote));
-    details.append(note);
-  }
-  if (match.excerpt) {
-    const excerpt = element('blockquote', '', 'card-company-excerpt');
-    excerpt.cite = match.url;
-    excerpt.append(element('p', '“' + match.excerpt + '”'),
-      element('cite', 'SoloCheck Excerpt' + (match.excerptReadOn ? ' · Read ' + formatDate(match.excerptReadOn) : '')));
-    details.append(excerpt);
-  }
-  const source = link('View SoloCheck Record ↗', match.url);
-  source.target = '_blank';
-  source.rel = 'noopener';
-  const row = element('p', '');
-  row.append(source);
-  if (match.checkedOn) {
-    const date = element('time', formatDate(match.checkedOn));
-    date.dateTime = match.checkedOn;
-    row.append(document.createTextNode(' · Checked '), date);
-  }
-  details.append(row);
-  if (match.croSource) {
-    const attribution = element('p', '');
-    const cro = link('CRO Company Records ↗', match.croSource);
-    cro.target = '_blank';
-    cro.rel = 'noopener';
-    attribution.append(cro, document.createTextNode(' · Irish Public Sector Data, CC BY 4.0'));
-    details.append(attribution);
-  }
-  info.append(details);
-}
-
 function showOverview(contractor) {
   info.append(element('p', 'SEAI Number: ' + contractor.id, 'card-contact'));
-  addCompanyDetails(contractor.id);
 
   const fullUrl = cardUrl('profile');
   const code = qrcode(0, 'M');
