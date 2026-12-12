@@ -51,16 +51,36 @@ function addCompanyDetails(contractorId) {
   }
 
   const confirmed = match.match === 'confirmed';
-  details.append(element('p', confirmed ? match.name : 'Possible Match: ' + match.name));
-  if (match.croNumber) {
-    const label = confirmed ? 'CRO Number: ' : 'Possible Match CRO Number: ';
-    details.append(element('p', label + match.croNumber));
-  } else {
-    details.append(element('p', 'CRO Number Unconfirmed'));
+  details.append(element('p', confirmed ? match.name : 'Possible Match: ' + match.name, 'card-company-name'));
+  const facts = element('dl', '', 'card-company-facts');
+  const address = match.registeredAddress;
+  const shared = match.sharedEircode;
+  const rows = [
+    [confirmed ? 'CRO Number' : 'Possible Match CRO Number', match.croNumber || 'Unconfirmed'],
+    ['Register Status', match.status],
+    ['Incorporated', match.incorporatedOn],
+    [address?.completeness === 'partial' ? 'Partial Registered Address' : 'Registered Address', address?.text],
+    ['Shareholders', match.shareholders],
+    ['Other Irish Directorships', match.otherDirectorships],
+    ['Other Companies Now Closed', match.otherCompaniesClosed],
+    ['Other Companies At The Same Eircode', shared && (shared.qualifier === 'at_least' ? 'At Least ' : '') + shared.count],
+  ];
+  for (const [label, value] of rows) {
+    if (value === undefined || value === null || value === '') continue;
+    facts.append(element('dt', label), element('dd', String(value)));
   }
-  if (confirmed && match.status) details.append(element('p', 'Register Status: ' + match.status));
-  if (confirmed && match.incorporatedOn) {
-    details.append(element('p', 'Incorporated: ' + match.incorporatedOn));
+  details.append(facts);
+  if (match.researchNote) {
+    const note = element('p', '', 'card-company-note');
+    note.append(element('strong', 'Research Note. '), document.createTextNode(match.researchNote));
+    details.append(note);
+  }
+  if (match.excerpt) {
+    const excerpt = element('blockquote', '', 'card-company-excerpt');
+    excerpt.cite = match.url;
+    excerpt.append(element('p', '“' + match.excerpt + '”'),
+      element('cite', 'SoloCheck Excerpt' + (match.excerptReadOn ? ' · Read ' + match.excerptReadOn : '')));
+    details.append(excerpt);
   }
   const source = link('View SoloCheck Record ↗', match.url);
   source.target = '_blank';
