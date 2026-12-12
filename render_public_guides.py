@@ -204,6 +204,7 @@ def render():
     ElementTree.SubElement(url, f"{namespace}loc").text = origin + FINDER_ROUTE
     route = "/contractors/"
     links = [
+        '<li><a href="/c/home-retrofitting/">Home Retrofitting Roadmap and Contractor Finder</a></li>',
         f'<li><a href="{FINDER_ROUTE}">Find a home energy grant</a></li>',
         f'<li><a href="{route}">Find a contractor or One Stop Shop</a></li>',
         f'<li><a href="{DONEGAL_HEAT_PUMP_ROUTE}">Heat pump contractors in Donegal</a></li>',

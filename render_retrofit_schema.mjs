@@ -126,12 +126,52 @@ ${row.checked ? '<p class="extended-checked">Last Checked: <time datetime="' + e
 
 rows.sort((a, b) => a.name.localeCompare(b.name, 'en-IE'));
 for (const row of rows) publishContractor(row);
-const items = rows.map(row => `<li><a href="contractors/${row.id}/">${escape(row.name)}</a></li>`).join('\n');
-writeFileSync(join(output, 'contractors/index.html'), page({
-  title: 'Contractor Directory', url: directoryUrl, base: '../',
-  html: '<article class="business-card"><header class="extended-intro"><h1>Contractor Directory</h1></header>'
-    + '<section class="extended-section"><ul>' + items + '</ul></section></article>',
+const slug = label => label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const list = items => '<ul>' + items.map(item => '<li>' + item + '</li>').join('\n') + '</ul>';
+const anchor = (path, label) => '<a href="' + escape(path) + '">' + escape(label) + '</a>';
+
+function publishIndex(path, title, body, intro = '') {
+  const relative = 'contractors/' + path;
+  const target = join(output, relative);
+  const url = home + relative;
+  mkdirSync(target, {recursive: true});
+  writeFileSync(join(target, 'index.html'), page({
+    title, url, base: '../'.repeat(relative.split('/').filter(Boolean).length),
+    html: '<article class="business-card"><header class="extended-intro"><h1>' + escape(title)
+      + '</h1>' + (intro ? '<p>' + escape(intro) + '</p>' : '') + '</header>'
+      + '<section class="extended-section">' + body + '</section></article>',
+  }));
+  if (path) urls.push(url);
+}
+
+const counties = Object.values(coverage).flat().sort();
+const profiles = rows.map(row => ({
+  row,
+  measures: [...contractorMeasures(row).keys()],
+  countiesServed: new Set(row.serviceAreas.flatMap(area => coverage[area] || [])),
 }));
+publishIndex('', 'Contractor Directory', list(counties.map(county =>
+  anchor('contractors/county/' + slug(county) + '/', county)))
+  + '<h2>All Contractors</h2>' + list(rows.map(row => anchor('contractors/' + row.id + '/', row.name))),
+'Choose a county to browse contractors by registered measure.');
+
+for (const county of counties) {
+  const area = 'county/' + slug(county) + '/';
+  const base = 'contractors/' + area;
+  const matches = profiles.filter(profile => profile.countiesServed.has(county));
+  const measures = [...new Set(matches.flatMap(profile => profile.measures))].sort();
+  publishIndex(area, 'Contractors Serving ' + county,
+    '<p>' + anchor('contractors/', 'Browse All Counties') + '</p><h2>Browse By Measure</h2>'
+    + list(measures.map(measure => anchor(base + slug(measure) + '/', measure))),
+    'Results use the service areas in the contractor register.');
+  for (const measure of measures) {
+    const contractors = matches.filter(profile => profile.measures.includes(measure));
+    publishIndex(area + slug(measure) + '/', measure + ' Contractors Serving ' + county,
+      '<p>' + anchor(base, 'All Measures In ' + county) + '</p>'
+      + list(contractors.map(({row}) => anchor('contractors/' + row.id + '/', row.name))),
+      'Based on the contractor register snapshot. Confirm current coverage with the contractor.');
+  }
+}
 const sitemap = home + 'sitemap.xml';
 writeFileSync(join(output, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

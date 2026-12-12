@@ -52,7 +52,7 @@ function createTile(contractor) {
   const body = element('div', '', 'tile-body');
   contractorDetails(body, contractor);
   const link = element('a', 'View Business Card ↗', 'button');
-  link.href = 'business-card.html?id=' + encodeURIComponent(contractor.id);
+  link.href = '/c/home-retrofitting/business-card.html?id=' + encodeURIComponent(contractor.id);
   link.target = '_blank';
   link.rel = 'noopener';
   body.append(link);

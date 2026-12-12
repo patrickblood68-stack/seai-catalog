@@ -2,9 +2,17 @@
 
 > A machine-readable index of Irish home energy grant and retrofit guidance.
 
+## Home Retrofitting
+
+- [Fabric-First Roadmap](/c/home-retrofitting/): Seven steps for planning an Irish home retrofit, with matching HowTo data.
+- [About Home Retrofitting](/c/home-retrofitting/about/): Site operator and scope.
+- [Contractor Directory](/c/home-retrofitting/contractors/): Browse contractor profiles by county served and registered measure.
+- [Home Retrofitting Sitemap](/c/home-retrofitting/sitemap.xml): Roadmap, directory, county pages and contractor profiles.
+
 ## Catalog
 
 - [Catalog](catalog.json): Dataset paths and citation field.
 - [Source records](data/source-pages-v1.json): Page metadata, headings and related records.
 - [JSON Schema](schemas/source-page-v1.json): Record validation.
+- [Checked evidence](/data/page-evidence-v1.json): Guidance summaries with check dates, review dates and source URLs.
 - [Agent guide](llms-full.txt): How to find and cite a source.
