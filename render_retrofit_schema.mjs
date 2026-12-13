@@ -17,7 +17,7 @@ const origin = branch === 'main' ? production
 const home = new URL('/c/home-retrofitting/', origin).href;
 const directoryUrl = home + 'contractors/';
 const rows = JSON.parse(readFileSync(join(output, 'contractors.json'), 'utf8'));
-const urls = [home, home + 'about/', directoryUrl];
+const urls = [home, home + 'about/', home + 'solarsketch/', directoryUrl];
 const escape = text => String(text).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]);
@@ -49,10 +49,12 @@ const roadmapSchema = {
 writeFileSync(roadmapFile, roadmap.replace('</head>',
   '<link rel="canonical" href="' + escape(home) + '">\n' + jsonLd(roadmapSchema) + '\n</head>'));
 
-const aboutFile = join(output, 'about/index.html');
-const about = readFileSync(aboutFile, 'utf8');
-writeFileSync(aboutFile, about.replace('</head>',
-  '<link rel="canonical" href="' + escape(home + 'about/') + '">\n</head>'));
+for (const slug of ['about', 'solarsketch']) {
+  const pageFile = join(output, slug, 'index.html');
+  const html = readFileSync(pageFile, 'utf8');
+  writeFileSync(pageFile, html.replace('</head>',
+    '<link rel="canonical" href="' + escape(home + slug + '/') + '">\n</head>'));
+}
 
 function page({ title, url, base, html, schema, interactive = false }) {
   return `<!doctype html>
