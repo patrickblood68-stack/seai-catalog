@@ -8,7 +8,7 @@ const { contractorMeasures, counties, countiesServed, formatDate } = await impor
 const { contacts } = await importBrowserModule('./public/c/home-retrofitting/contractor-contacts.js');
 
 const output = 'dist/c/home-retrofitting';
-const production = 'https://seai-catalog.pages.dev';
+const production = 'https://homeretrofitting.ie';
 const preview = 'https://home-retrofitting-dev.seai-catalog.pages.dev';
 const branch = process.env.CF_PAGES_BRANCH;
 const origin = branch === 'main' ? production

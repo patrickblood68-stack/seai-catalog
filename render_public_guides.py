@@ -3,6 +3,7 @@ import json
 from datetime import date
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 from render_contractor_directory import render_directory
@@ -192,7 +193,8 @@ def render():
                for page in load(dataset["records"])}
     sitemap = ElementTree.parse("public/sitemap.xml")
     namespace = f"{{{SITEMAP_NAMESPACE}}}"
-    origin = sitemap.getroot().findtext(f"{namespace}url/{namespace}loc").rstrip("/")
+    primary_url = urlsplit(sitemap.getroot().findtext(f"{namespace}url/{namespace}loc"))
+    origin = f"{primary_url.scheme}://{primary_url.netloc}"
     render_directory(OUTPUT)
     render_individual_contractors(OUTPUT, origin)
     render_donegal_heat_pumps(origin)
